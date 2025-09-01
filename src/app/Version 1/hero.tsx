@@ -47,7 +47,7 @@ export function Hero() {
             <div className="relative w-32 h-32 mx-auto mb-6">
               <div className="absolute inset-0 bg-gradient-to-br from-accent via-secondary to-accent rounded-full animate-gradient animate-pulse-glow" />
               <div className="relative w-full h-full rounded-full bg-gradient-to-br from-accent to-secondary flex items-center justify-center text-4xl font-bold text-white shadow-2xl">
-                MB
+                <img src="src\app\Version 1\Ressource\mohsen.jpg" alt="my picture" className="w-full h-full object-cover rounded-full" />
               </div>
               <div className="absolute -top-2 -right-2">
                 <Sparkles className="w-6 h-6 text-accent animate-pulse" />
