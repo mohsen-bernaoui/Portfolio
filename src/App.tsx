@@ -1,5 +1,5 @@
 import { About } from "./app/Version 1/about";
-import { Contact } from "./app/Version 1/contact";
+import { Contact } from "./app/Version 1/Contact/Contact";
 import { Experience } from "./app/Version 1/experience";
 import { Hero } from "./app/Version 1/hero";
 import { Navigation } from "./app/Version 1/navigation";

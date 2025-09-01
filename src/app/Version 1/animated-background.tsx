@@ -36,13 +36,21 @@ export function AnimatedBackground() {
 
     const animateParticles = () => {
       setParticles((prev) =>
-        prev.map((particle) => ({
-          ...particle,
-          x: particle.x + particle.speedX,
-          y: particle.y + particle.speedY,
-          x: particle.x > window.innerWidth ? 0 : particle.x < 0 ? window.innerWidth : particle.x,
-          y: particle.y > window.innerHeight ? 0 : particle.y < 0 ? window.innerHeight : particle.y,
-        })),
+        prev.map((particle) => {
+          // Calculate new position
+          let newX = particle.x + particle.speedX
+          let newY = particle.y + particle.speedY
+          
+          // Handle boundary conditions
+          newX = newX > window.innerWidth ? 0 : newX < 0 ? window.innerWidth : newX
+          newY = newY > window.innerHeight ? 0 : newY < 0 ? window.innerHeight : newY
+          
+          return {
+            ...particle,
+            x: newX,
+            y: newY,
+          }
+        }),
       )
     }
 
