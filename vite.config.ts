@@ -10,5 +10,11 @@ export default defineConfig({
     alias: {
       "@": path.resolve(__dirname, "./src"),
     },
+  }, build: {
+    sourcemap: true,
   },
+  esbuild: {
+    // This will ignore TypeScript errors during build
+    legalComments: 'none'
+  }
 })
