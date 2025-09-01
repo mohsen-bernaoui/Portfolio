@@ -6,7 +6,7 @@ import { Navigation } from "./app/Version 1/navigation";
 import { Projects } from "./app/Version 1/projects";
 import { SkillsAndCompetencies } from "./app/Version 1/Skills and Competencies/index";
 import { ScrollProgress } from "./components/magicui/scroll-progress";
-
+import { Analytics } from "@vercel/analytics/next";
 export default function App() {
   return (
     <main className="min-h-screen bg-background">
@@ -17,7 +17,8 @@ export default function App() {
       <Experience />
       <SkillsAndCompetencies />
       <Contact />
-      <ScrollProgress  />
+      <ScrollProgress />
+      <Analytics />
     </main>
   );
 }
