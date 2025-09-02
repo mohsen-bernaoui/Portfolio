@@ -15,7 +15,7 @@ import { useEffect, useState } from "react";
 
 export function Hero() {
   const [isVisible, setIsVisible] = useState(false);
-
+  const imgurl ="https://scontent.ftun1-2.fna.fbcdn.net/v/t39.30808-6/484013530_3238398496298350_3711028843072485421_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=a5f93a&_nc_ohc=EQ-fqCPJV1IQ7kNvwGS_gE3&_nc_oc=AdmSvgVkxEulEc4Ll4or-Eh8qxJVZGdNiewF_jTi-bukUF3i8iZLcmcyxXIaA9VX9gw&_nc_zt=23&_nc_ht=scontent.ftun1-2.fna&_nc_gid=5zYXGXVfTRETOhX9jVHBTQ&oh=00_AfWZ9MJ5QUOHcovb2f0G7io-A4YgjmjIjsYnTiUBaLmKZQ&oe=68BCBE12"
   useEffect(() => {
     setIsVisible(true);
   }, []);
@@ -47,7 +47,11 @@ export function Hero() {
             <div className="relative w-32 h-32 mx-auto mb-6">
               <div className="absolute inset-0 bg-gradient-to-br from-accent via-secondary to-accent rounded-full animate-gradient animate-pulse-glow" />
               <div className="relative w-full h-full rounded-full bg-gradient-to-br from-accent to-secondary flex items-center justify-center text-4xl font-bold text-white shadow-2xl">
-                <img src="src\app\Version 1\Ressource\mohsen.jpg" alt="my picture" className="w-full h-full object-cover rounded-full" />
+                <img
+                  src={imgurl}
+                  alt="my picture"
+                  className="w-full h-full object-cover rounded-full"
+                />
               </div>
               <div className="absolute -top-2 -right-2">
                 <Sparkles className="w-6 h-6 text-accent animate-pulse" />
