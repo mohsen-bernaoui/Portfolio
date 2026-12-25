@@ -1,24 +1,29 @@
-import { About } from "./app/Version 1/about";
-import { Contact } from "./app/Version 1/Contact/Contact";
-import { Experience } from "./app/Version 1/experience";
-import { Hero } from "./app/Version 1/hero";
-import { Navigation } from "./app/Version 1/navigation";
-import { Projects } from "./app/Version 1/projects";
-import { SkillsAndCompetencies } from "./app/Version 1/Skills and Competencies/index";
-import { ScrollProgress } from "./components/magicui/scroll-progress";
-import { Analytics } from "@vercel/analytics/react";
+import { About } from "@/sections/About"
+import { Contact } from "@/sections/Contact"
+import { Experience } from "@/sections/Experience"
+import { Hero } from "@/sections/Hero"
+import { SiteHeader } from "@/sections/SiteHeader"
+import { Skills } from "@/sections/Skills"
+import { Work } from "@/sections/work/Work"
+
+// The page has no interactive state: it is rendered to HTML at build time (see src/render.tsx)
+// and React is not sent to the browser. Adding state or event handlers would need hydration.
 export default function App() {
   return (
-    <main className="min-h-screen bg-background">
-      <Navigation />
-      <Hero />
-      <About />
-      <Projects />
-      <Experience />
-      <SkillsAndCompetencies />
-      <Contact />
-      <ScrollProgress />
-      <Analytics />
-    </main>
-  );
+    <>
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
+      <span id="top" />
+      <SiteHeader />
+      <main id="main" tabIndex={-1}>
+        <Hero />
+        <Work />
+        <Experience />
+        <Skills />
+        <About />
+        <Contact />
+      </main>
+    </>
+  )
 }

@@ -2,12 +2,40 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mohsen's Portfolio</title>
+    <title>Mohsen Bernaoui, full-stack developer in Tunis</title>
+    <meta
+      name="description"
+      content="Mohsen Bernaoui builds web platforms with React, TypeScript and Node.js, Spring Boot services and AI features. See projects, experience and resumes."
+    />
+    <meta name="theme-color" content="#fbfcfe" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0f19" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="Mohsen Bernaoui, full-stack developer in Tunis" />
+    <meta
+      property="og:description"
+      content="React, TypeScript, Node.js, Spring Boot and AI features. Projects, experience and resumes."
+    />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Mohsen Bernaoui",
+        "jobTitle": "Full-stack developer",
+        "address": { "@type": "PostalAddress", "addressLocality": "Tunis", "addressCountry": "TN" },
+        "alumniOf": [
+          { "@type": "CollegeOrUniversity", "name": "Esprit" },
+          { "@type": "CollegeOrUniversity", "name": "Faculty of Sciences of Tunis El Manar" }
+        ],
+        "knowsAbout": ["React", "TypeScript", "Node.js", "Spring Boot", "Retrieval-augmented generation"],
+        "sameAs": ["https://www.linkedin.com/in/mohsen-bernaoui/", "https://github.com/mohsen-bernaoui"]
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <!--page-->
+    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

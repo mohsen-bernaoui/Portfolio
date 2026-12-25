@@ -1,302 +1,152 @@
 @import "tailwindcss";
-@import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
-
+/*
+ * Palette: whitewashed walls and painted blue doors, after the light in the portrait.
+ * Tokens keep the shadcn names so its components work unchanged. See DESIGN.md.
+ */
 :root {
-  /* Updated color tokens to match Apple-inspired design brief */
-  --background: oklch(1 0 0);
-  /* Pure white */
-  --foreground: oklch(0 0 0);
-  /* Pure black */
-  --card: oklch(0.97 0 0);
-  /* Light gray for cards */
-  --card-foreground: oklch(0 0 0);
-  /* Black text on cards */
-  --popover: oklch(1 0 0);
-  /* White popover */
-  --popover-foreground: oklch(0 0 0);
-  /* Black text on popover */
-  --primary: oklch(0 0 0);
-  /* Black for primary elements */
-  --primary-foreground: oklch(1 0 0);
-  /* White text on primary */
-  --secondary: oklch(0.8 0 0);
-  /* Gray for secondary elements */
-  --secondary-foreground: oklch(0 0 0);
-  /* Black text on secondary */
-  --muted: oklch(0.97 0 0);
-  /* Light gray for muted elements */
-  --muted-foreground: oklch(0.4 0 0);
-  /* Dark gray for muted text */
-  --accent: oklch(0.6 0.2 240);
-  /* iOS blue accent */
-  --accent-foreground: oklch(1 0 0);
-  /* White text on accent */
-  --destructive: oklch(0.6 0.25 15);
-  /* Red for destructive actions */
-  --destructive-foreground: oklch(1 0 0);
-  /* White text on destructive */
-  --border: oklch(0.8 0 0);
-  /* Gray borders */
-  --input: oklch(1 0 0);
-  /* White input background */
-  --ring: oklch(0.6 0.2 240 / 0.2);
-  /* iOS blue ring with transparency */
-  --chart-1: oklch(0.6 0.2 240);
-  /* iOS blue */
-  --chart-2: oklch(0.55 0.25 270);
-  /* Purple */
-  --chart-3: oklch(0.7 0.15 60);
-  /* Yellow */
-  --chart-4: oklch(0.6 0.25 15);
-  /* Red */
-  --chart-5: oklch(0.65 0.2 140);
-  /* Green */
-  --radius: 0.5rem;
-  /* Apple-style rounded corners */
-  --sidebar: oklch(0.97 0 0);
-  --sidebar-foreground: oklch(0 0 0);
-  --sidebar-primary: oklch(1 0 0);
-  --sidebar-primary-foreground: oklch(0 0 0);
-  --sidebar-accent: oklch(0.6 0.2 240);
-  --sidebar-accent-foreground: oklch(1 0 0);
-  --sidebar-border: oklch(0.8 0 0);
-  --sidebar-ring: oklch(0.6 0.2 240 / 0.2);
+  color-scheme: light dark;
+  --paper: oklch(0.99 0.003 240);
+  --ink: oklch(0.23 0.04 258);
+  --ink-soft: oklch(0.44 0.035 258);
+  --rule: oklch(0.88 0.015 248);
+  --tint: oklch(0.958 0.016 242);
+  --blue: oklch(0.43 0.13 256);
+  --field: oklch(0.43 0.13 256);
+  --on-field: oklch(0.99 0.004 240);
+  --on-field-soft: oklch(0.9 0.035 245);
 }
 
-.dark {
-  /* Updated dark mode tokens for Apple-inspired dark theme */
-  --background: oklch(0 0 0);
-  /* Pure black */
-  --foreground: oklch(1 0 0);
-  /* Pure white */
-  --card: oklch(0.1 0 0);
-  /* Very dark gray for cards */
-  --card-foreground: oklch(1 0 0);
-  /* White text on cards */
-  --popover: oklch(0.1 0 0);
-  /* Dark popover */
-  --popover-foreground: oklch(1 0 0);
-  /* White text on popover */
-  --primary: oklch(1 0 0);
-  /* White for primary elements */
-  --primary-foreground: oklch(0 0 0);
-  /* Black text on primary */
-  --secondary: oklch(0.2 0 0);
-  /* Dark gray for secondary */
-  --secondary-foreground: oklch(1 0 0);
-  /* White text on secondary */
-  --muted: oklch(0.1 0 0);
-  /* Very dark gray for muted */
-  --muted-foreground: oklch(0.6 0 0);
-  /* Light gray for muted text */
-  --accent: oklch(0.6 0.2 240);
-  /* iOS blue accent (same in dark) */
-  --accent-foreground: oklch(1 0 0);
-  /* White text on accent */
-  --destructive: oklch(0.6 0.25 15);
-  /* Red (same in dark) */
-  --destructive-foreground: oklch(1 0 0);
-  /* White text on destructive */
-  --border: oklch(0.2 0 0);
-  /* Dark gray borders */
-  --input: oklch(0.1 0 0);
-  /* Dark input background */
-  --ring: oklch(0.6 0.2 240 / 0.2);
-  /* iOS blue ring */
-  --chart-1: oklch(0.6 0.2 240);
-  --chart-2: oklch(0.55 0.25 270);
-  --chart-3: oklch(0.7 0.15 60);
-  --chart-4: oklch(0.6 0.25 15);
-  --chart-5: oklch(0.65 0.2 140);
-  --sidebar: oklch(0.05 0 0);
-  --sidebar-foreground: oklch(1 0 0);
-  --sidebar-primary: oklch(0.6 0.2 240);
-  --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-accent: oklch(0.1 0 0);
-  --sidebar-accent-foreground: oklch(1 0 0);
-  --sidebar-border: oklch(0.2 0 0);
-  --sidebar-ring: oklch(0.6 0.2 240 / 0.2);
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: oklch(0.17 0.022 258);
+    --ink: oklch(0.95 0.008 240);
+    --ink-soft: oklch(0.76 0.022 248);
+    --rule: oklch(0.33 0.035 256);
+    --tint: oklch(0.215 0.028 258);
+    --blue: oklch(0.79 0.1 248);
+    --field: oklch(0.32 0.1 257);
+  }
 }
 
 @theme inline {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --color-muted-foreground: var(--ink-soft);
+  --color-border: var(--rule);
+  --color-input: var(--rule);
+  --color-wash: var(--tint);
+  --color-primary: var(--blue);
+  --color-primary-foreground: var(--paper);
+  --color-accent: var(--tint);
+  --color-accent-foreground: var(--ink);
+  --color-ring: var(--blue);
+  --color-field: var(--field);
+  --color-field-foreground: var(--on-field);
+  --color-field-muted: var(--on-field-soft);
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    border-color: var(--rule);
+  }
+
+  html {
+    scroll-padding-top: 4rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background font-sans text-foreground antialiased;
+    /* A long word wraps instead of widening the page when text is zoomed. */
+    overflow-wrap: break-word;
   }
 
-  /* Added smooth scrolling and scroll-snap for Apple-like experience */
-  html {
-    scroll-behavior: smooth;
-    scroll-snap-type: y mandatory;
-  }
-
-  .scroll-section {
-    scroll-snap-align: start;
-    min-height: 100vh;
-  }
-
-  /* Subtle backdrop blur effects */
-  .backdrop-blur-subtle {
-    backdrop-filter: blur(8px);
-  }
-
-  /* Enhanced card hover effects */
-  .card-hover {
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  .card-hover:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 10px 10px -5px rgb(0 0 0 / 0.04);
-  }
-
-  /* Timeline line gradient animation */
-  .timeline-line {
-    background: linear-gradient(to bottom,
-        transparent 0%,
-        hsl(var(--accent)) 20%,
-        hsl(var(--accent)) 80%,
-        transparent 100%);
-    animation: pulse 3s ease-in-out infinite;
-  }
-
-  /* 3D transform effects for project mockups */
-  .project-mockup {
-    transform-style: preserve-3d;
-    perspective: 1000px;
-  }
-
-  .project-mockup:hover {
-    transform: rotateY(5deg) rotateX(2deg);
-  }
-
-  /* Smooth text reveal animations */
-  .text-reveal {
-    background: linear-gradient(90deg, transparent 0%, hsl(var(--foreground)) 50%, transparent 100%);
-    background-size: 200% 100%;
-    background-clip: text;
-    -webkit-background-clip: text;
-    animation: text-shimmer 2s ease-in-out infinite;
-  }
-
-  @keyframes text-shimmer {
-    0% {
-      background-position: -200% 0;
-    }
-
-    100% {
-      background-position: 200% 0;
-    }
-  }
-
-  /* Enhanced scroll indicators */
-  .scroll-indicator {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, hsl(var(--accent)) 0%, hsl(var(--accent) / 0.5) 100%);
-    transform-origin: left;
-    z-index: 50;
-  }
-
-  /* Parallax container */
-  .parallax-container {
-    transform-style: preserve-3d;
-    perspective: 1000px;
-  }
-
-  /* Custom scrollbar for webkit browsers */
-  ::-webkit-scrollbar {
-    width: 6px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: hsl(var(--muted));
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: hsl(var(--accent) / 0.5);
-    border-radius: 3px;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: hsl(var(--accent));
-  }
-
-  /* Enhanced focus states for accessibility */
-  .focus-ring {
-    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2;
-  }
-
-  /* Smooth transitions for all interactive elements */
-  button,
   a,
-  .interactive {
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  button {
+    touch-action: manipulation;
   }
 
-  /* Glass morphism effect for cards */
-  .glass-card {
-    background: hsl(var(--card) / 0.8);
-    backdrop-filter: blur(12px);
-    border: 1px solid hsl(var(--border) / 0.2);
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
   }
 
-  /* Subtle animations for badges */
-  .badge-animate {
-    transition: all 0.2s ease;
+  :focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
   }
 
-  .badge-animate:hover {
-    transform: scale(1.05);
-    background: hsl(var(--accent) / 0.1);
+  ::selection {
+    background: var(--blue);
+    color: var(--paper);
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-5 md:px-8;
+  }
+
+  .display {
+    font-stretch: 118%;
+    font-weight: 750;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+  }
+
+  .field {
+    background: var(--field);
+    color: var(--on-field);
+  }
+
+  .field :focus-visible {
+    outline-color: var(--on-field);
+  }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+
+  /* Hover styles only where hovering exists, so they do not stick after a tap. */
+  @media (hover: hover) {
+    .link:hover {
+      text-decoration-thickness: 3px;
+    }
+
+    .nav-link:hover {
+      color: var(--blue);
+      text-decoration: underline;
+      text-underline-offset: 0.4em;
+    }
+  }
+
+  /* A short connector between one stage of a diagram and the next. */
+  .flow > li + li::before {
+    content: "";
+    display: block;
+    width: 2px;
+    height: 1.25rem;
+    margin-inline: auto;
+    background: var(--blue);
+  }
+
+  @media (forced-colors: active) {
+    .flow > li + li::before {
+      background: CanvasText;
+    }
+  }
+
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-20 focus:rounded-md focus:bg-background focus:px-4 focus:py-2 focus:text-foreground;
   }
 }
