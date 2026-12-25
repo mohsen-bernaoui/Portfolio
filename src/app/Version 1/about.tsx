@@ -16,9 +16,9 @@ export function About() {
       className="py-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden"
     >
       {/* Background elements */}
-      <div className="absolute top-20 right-10 w-64 h-64 bg-gradient-to-br from-accent/10 to-secondary/10 rounded-full blur-3xl animate-pulse" />
+      <div className="absolute top-20 right-10 w-64 h-64 bg-radial from-accent/10 to-transparent to-70% rounded-full" />
       <div
-        className="absolute bottom-20 left-10 w-48 h-48 bg-gradient-to-br from-secondary/10 to-accent/10 rounded-full blur-3xl animate-pulse"
+        className="absolute bottom-20 left-10 w-48 h-48 bg-radial from-secondary/10 to-transparent to-70% rounded-full"
         style={{ animationDelay: "2s" }}
       />
 
@@ -37,7 +37,7 @@ export function About() {
 
         <div className="grid md:grid-cols-2 gap-8 mb-16">
           <ScrollAnimation animation="fade-in-up" delay={200}>
-            <Card className="group hover-lift bg-background/50 backdrop-blur-sm border-border/50 transition-all duration-500 hover:border-accent/30">
+            <Card className="group hover-lift bg-background/50 border-border/50 transition-all duration-500 hover:border-accent/30">
               <CardContent className="p-8">
                 <div className="flex items-start gap-6">
                   <div className="p-3 bg-gradient-to-br from-accent to-secondary rounded-xl group-hover:scale-110 transition-transform duration-300">
@@ -72,7 +72,7 @@ export function About() {
           </ScrollAnimation>
 
           <ScrollAnimation animation="fade-in-up" delay={400}>
-            <Card className="group hover-lift bg-background/50 backdrop-blur-sm border-border/50 transition-all duration-500 hover:border-secondary/30">
+            <Card className="group hover-lift bg-background/50 border-border/50 transition-all duration-500 hover:border-secondary/30">
               <CardContent className="p-8">
                 <div className="flex items-start gap-6">
                   <div className="p-3 bg-gradient-to-br from-secondary to-accent rounded-xl group-hover:scale-110 transition-transform duration-300">
@@ -119,7 +119,7 @@ export function About() {
               Organizations & Interests
             </h3>
             <div className="grid md:grid-cols-2 gap-8">
-              <Card className="group hover-lift bg-background/50 backdrop-blur-sm border-border/50 transition-all duration-500">
+              <Card className="group hover-lift bg-background/50 border-border/50 transition-all duration-500">
                 <CardContent className="p-8">
                   <div className="flex items-center gap-4 mb-4">
                     <div className="p-2 bg-accent/10 rounded-lg">
@@ -141,7 +141,7 @@ export function About() {
                 </CardContent>
               </Card>
 
-              <Card className="group hover-lift bg-background/50 backdrop-blur-sm border-border/50 transition-all duration-500">
+              <Card className="group hover-lift bg-background/50 border-border/50 transition-all duration-500">
                 <CardContent className="p-8">
                   <div className="flex items-center gap-4 mb-4">
                     <div className="p-2 bg-secondary/10 rounded-lg">

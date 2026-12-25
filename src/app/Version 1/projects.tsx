@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -18,44 +18,19 @@ import {
   FolderOpen,
   ChevronDown,
 } from "lucide-react";
-import { AnimatedBackground } from "./animated-background";
 
 export function Projects() {
-  const [scrollY, setScrollY] = useState(0);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [openAccordion, setOpenAccordion] = useState<string | null>(null);
-  const sectionRef = useRef<HTMLElement>(null);
 
-  useEffect(() => {
-    const handleScroll = () => setScrollY(window.scrollY);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
+  // Fixed values: following the scroll position redrew the section on every frame.
   const getCardTransform = (index: number) => {
-    if (!sectionRef.current) return {};
-
-    const rect = sectionRef.current.getBoundingClientRect();
-    const scrollProgress = Math.max(
-      0,
-      Math.min(1, (window.innerHeight - rect.top) / window.innerHeight)
-    );
-
-    const baseTranslateY = index * 50; // Increased spacing
-    const baseScale = 1 - index * 0.06; // Reduced scale difference for better visibility
-    const baseRotate = index * 1.5; // Reduced rotation for subtlety
-
-    // Enhanced stacking effect with scroll and hover
-    const scrollTranslateY = scrollProgress * index * 25;
-    const scrollScale = baseScale + scrollProgress * index * 0.03;
-
-    const hoverScale = hoveredIndex === index ? 1.02 : 1;
-    const hoverTranslateY = hoveredIndex === index ? -10 : 0;
-
+    const isHovered = hoveredIndex === index;
+    const translateY = index * 25 + (isHovered ? -10 : 0);
+    const scale = (1 - index * 0.03) * (isHovered ? 1.02 : 1);
+    const rotate = index * 1.5;
     return {
-      transform: `translateY(${
-        baseTranslateY - scrollTranslateY + hoverTranslateY
-      }px) scale(${scrollScale * hoverScale}) rotateX(${baseRotate}deg)`,
+      transform: `translateY(${translateY}px) scale(${scale}) rotateX(${rotate}deg)`,
       zIndex: projects.length - index + 10,
       transition: "all 0.4s cubic-bezier(0.4, 0, 0.2, 1)",
     };
@@ -173,12 +148,9 @@ export function Projects() {
 
   return (
     <section
-      ref={sectionRef}
       id="projects"
       className="py-20 bg-background relative overflow-hidden"
     >
-      <AnimatedBackground />
-
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 rounded-full text-primary font-medium text-sm mb-6 animate-fade-in">
@@ -261,9 +233,9 @@ export function Projects() {
                               Key Features
                             </span>
                             <div className="ml-auto flex items-center gap-2">
-                              <div className="w-2 h-2 bg-white/60 rounded-full animate-pulse"></div>
-                              <div className="w-2 h-2 bg-white/40 rounded-full animate-pulse animation-delay-200"></div>
-                              <div className="w-2 h-2 bg-white/20 rounded-full animate-pulse animation-delay-400"></div>
+                              <div className="w-2 h-2 bg-white/60 rounded-full"></div>
+                              <div className="w-2 h-2 bg-white/40 rounded-full animation-delay-200"></div>
+                              <div className="w-2 h-2 bg-white/20 rounded-full animation-delay-400"></div>
                             </div>
                           </div>
                         </AccordionTrigger>
@@ -287,7 +259,6 @@ export function Projects() {
                               >
                                 <div className="relative">
                                   <span className="w-2 h-2 bg-white/60 rounded-full mt-2 flex-shrink-0 transition-all duration-300 hover:bg-white/80 hover:scale-125"></span>
-                                  <div className="absolute inset-0 w-2 h-2 bg-white/30 rounded-full mt-2 animate-ping"></div>
                                 </div>
                                 <span className="leading-relaxed">
                                   {feature}

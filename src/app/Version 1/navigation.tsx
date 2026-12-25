@@ -104,7 +104,7 @@ export function Navigation() {
                   <div
                     className={`relative p-2 rounded-xl transition-all duration-300 ${
                       scrolled
-                        ? "bg-background/20 backdrop-blur-md border border-border/10"
+                        ? "bg-background/20 border border-border/10"
                         : "bg-gradient-to-br from-primary/10 to-accent/10 group-hover:from-primary/20 group-hover:to-accent/20"
                     }`}
                   >
@@ -126,8 +126,8 @@ export function Navigation() {
                   <div
                     className={`flex items-center rounded-2xl p-2 border transition-all duration-500 ${
                       scrolled
-                        ? "bg-background/20 backdrop-blur-xl border-border/20 shadow-lg"
-                        : "bg-card/50 backdrop-blur-xl border-border/50 shadow-lg"
+                        ? "bg-background/20 border-border/20 shadow-lg"
+                        : "bg-card/50 border-border/50 shadow-lg"
                     }`}
                   >
                     {navItems.map((item) => {
@@ -161,8 +161,8 @@ export function Navigation() {
                     onClick={() => setIsOpen(!isOpen)}
                     className={`relative p-2 rounded-xl transition-all duration-500 ${
                       scrolled
-                        ? "bg-background/20 backdrop-blur-xl border-border/20"
-                        : "bg-card/50 backdrop-blur-xl border-border/50"
+                        ? "bg-background/20 border-border/20"
+                        : "bg-card/50 border-border/50"
                     } border hover:bg-primary/10`}
                   >
                     <div className="relative">
@@ -182,8 +182,8 @@ export function Navigation() {
                   <div
                     className={`px-4 pt-4 pb-6 space-y-3 rounded-2xl mx-4 mb-4 shadow-2xl border transition-all duration-500 ${
                       scrolled
-                        ? "bg-background/20 backdrop-blur-2xl border-border/20"
-                        : "bg-card/80 backdrop-blur-2xl border-border/50"
+                        ? "bg-background/20 border-border/20"
+                        : "bg-card/80 border-border/50"
                     }`}
                   >
                     {navItems.map((item, index) => {
@@ -228,7 +228,7 @@ export function Navigation() {
             }}
             className="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50"
           >
-            <Dock className="gap-2 sm:gap-4 bg-white/5 dark:bg-black/5 backdrop-blur-2xl border-white/10 shadow-2xl shadow-black/20">
+            <Dock className="gap-2 sm:gap-4 bg-background/90 border-border/50 shadow-2xl shadow-black/20">
               {navItems.map((item) => {
                 const IconComponent = item.icon;
                 return (

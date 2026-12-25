@@ -29,7 +29,7 @@ const DEFAULT_DISTANCE = 140;
 const DEFAULT_DISABLEMAGNIFICATION = false;
 
 const dockVariants = cva(
-  "supports-backdrop-blur:bg-white/5 supports-backdrop-blur:dark:bg-black/5 mx-auto mt-8 flex h-[70px] w-max items-center justify-center gap-4 rounded-3xl border border-white/10 p-3 backdrop-blur-2xl shadow-2xl shadow-black/10"
+  "mx-auto mt-8 flex h-[70px] w-max items-center justify-center gap-4 rounded-3xl border border-white/10 p-3 shadow-2xl shadow-black/10"
 );
 
 const Dock = React.forwardRef<HTMLDivElement, DockProps>(

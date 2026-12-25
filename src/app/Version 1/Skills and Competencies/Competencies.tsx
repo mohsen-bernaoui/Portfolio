@@ -100,7 +100,7 @@ export function Competencies() {
                           <div
                             className={`w-2 h-2 rounded-full bg-gradient-to-r ${competency.color} opacity-70 group-hover/comp:opacity-100 transition-opacity duration-300`}
                           />
-                          <div className="absolute inset-0 rounded-full bg-current animate-ping opacity-0 group-hover/comp:opacity-30 transition-opacity duration-300" />
+                          <div className="absolute inset-0 rounded-full bg-current group-hover/comp:animate-ping opacity-0 group-hover/comp:opacity-30 transition-opacity duration-300" />
                         </div>
                         <span className="transition-all duration-300 group-hover/comp:font-medium">
                           {skill}

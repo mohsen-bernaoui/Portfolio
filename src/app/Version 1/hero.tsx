@@ -9,7 +9,6 @@ import {
   Download,
   Sparkles,
 } from "lucide-react";
-import { AnimatedBackground } from "./animated-background";
 import { ScrollAnimation } from "./scroll-animation";
 
 const resumes = [
@@ -24,19 +23,17 @@ export function Hero() {
       id="hero"
       className="relative min-h-screen flex items-center justify-center px-4 py-20 sm:px-6 lg:px-8 overflow-hidden"
     >
-      <AnimatedBackground />
-
       {/* Geometric background elements */}
       <div className="absolute inset-0 bg-grid-pattern opacity-30" />
-      <div className="absolute top-20 left-10 w-32 h-32 bg-gradient-to-br from-accent/20 to-secondary/20 rounded-full blur-xl animate-float" />
-      <div className="absolute bottom-20 right-10 w-48 h-48 bg-gradient-to-br from-secondary/20 to-accent/20 rounded-full blur-xl animate-float-reverse" />
-      <div className="absolute top-1/2 left-1/4 w-2 h-2 bg-accent rounded-full animate-pulse" />
+      <div className="absolute top-20 left-10 w-32 h-32 bg-radial from-accent/20 to-transparent to-70% rounded-full animate-float" />
+      <div className="absolute bottom-20 right-10 w-48 h-48 bg-radial from-secondary/20 to-transparent to-70% rounded-full animate-float-reverse" />
+      <div className="absolute top-1/2 left-1/4 w-2 h-2 bg-accent rounded-full" />
       <div
-        className="absolute top-1/3 right-1/3 w-1 h-1 bg-secondary rounded-full animate-pulse"
+        className="absolute top-1/3 right-1/3 w-1 h-1 bg-secondary rounded-full"
         style={{ animationDelay: "1s" }}
       />
       <div
-        className="absolute bottom-1/3 left-1/2 w-3 h-3 bg-accent/50 rounded-full animate-pulse"
+        className="absolute bottom-1/3 left-1/2 w-3 h-3 bg-accent/50 rounded-full"
         style={{ animationDelay: "2s" }}
       />
 
@@ -55,7 +52,7 @@ export function Hero() {
                 />
               </div>
               <div className="absolute -top-2 -right-2">
-                <Sparkles className="w-6 h-6 text-accent animate-pulse" />
+                <Sparkles className="w-6 h-6 text-accent" />
               </div>
             </div>
 
@@ -156,7 +153,7 @@ export function Hero() {
 
       <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
         <div className="w-6 h-10 border-2 border-accent rounded-full flex justify-center">
-          <div className="w-1 h-3 bg-accent rounded-full mt-2 animate-pulse" />
+          <div className="w-1 h-3 bg-accent rounded-full mt-2" />
         </div>
       </div>
     </section>

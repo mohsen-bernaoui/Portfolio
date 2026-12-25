@@ -154,7 +154,7 @@ const ConcentricRings = ({
 
       {/* Tooltip for hovered skill */}
       {hoveredSkill && (
-        <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-background/90 backdrop-blur-sm px-3 py-1 rounded-lg border shadow-lg pointer-events-none">
+        <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-background/90 px-3 py-1 rounded-lg border shadow-lg pointer-events-none">
           <div className="text-sm font-medium text-foreground">
             {hoveredSkill}
           </div>
@@ -287,9 +287,9 @@ export function Skills() {
     >
       <div className="absolute inset-0 bg-gradient-to-br from-background via-background to-accent/5" />
       <div className="absolute inset-0 bg-grid-pattern opacity-20" />
-      <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-primary/10 rounded-full blur-3xl animate-pulse" />
+      <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-radial from-primary/10 to-transparent to-70% rounded-full" />
       <div
-        className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-accent/10 rounded-full blur-3xl animate-pulse"
+        className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-radial from-accent/10 to-transparent to-70% rounded-full"
         style={{ animationDelay: "3s" }}
       />
 
@@ -323,7 +323,7 @@ export function Skills() {
               delay={index * 100}
             >
               <Card
-                className="h-full group relative overflow-hidden bg-card/50 backdrop-blur-xl border-0 shadow-xl hover:shadow-2xl transition-all duration-500 hover:scale-105 hover:-translate-y-2"
+                className="h-full group relative overflow-hidden bg-card/50 border-0 shadow-xl hover:shadow-2xl transition-all duration-500 hover:scale-105 hover:-translate-y-2"
                 data-skill-index={index}
               >
                 <div

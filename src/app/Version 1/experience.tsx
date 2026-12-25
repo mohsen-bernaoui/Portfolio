@@ -163,8 +163,8 @@ export function Experience() {
       className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-background via-card/30 to-background relative overflow-hidden"
     >
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-br from-primary/5 to-accent/5 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-0 left-0 w-80 h-80 bg-gradient-to-tr from-accent/5 to-primary/5 rounded-full blur-3xl animate-pulse delay-1000" />
+        <div className="absolute top-0 right-0 w-80 h-80 bg-radial from-primary/5 to-transparent to-70% rounded-full" />
+        <div className="absolute bottom-0 left-0 w-80 h-80 bg-radial from-accent/5 to-transparent to-70% rounded-full delay-1000" />
       </div>
 
       <div className="max-w-7xl mx-auto relative z-10">
