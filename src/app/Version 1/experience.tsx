@@ -173,11 +173,11 @@ export function Experience() {
   return (
     <section
       id="experience"
-      className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-background via-card/30 to-background relative overflow-x-auto"
+      className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-background via-card/30 to-background relative overflow-hidden"
     >
-      <div className="absolute inset-0 overflow-x-auto">
-        <div className="absolute -top-40 -right-40 w-80 h-80 bg-gradient-to-br from-primary/5 to-accent/5 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-gradient-to-tr from-accent/5 to-primary/5 rounded-full blur-3xl animate-pulse delay-1000" />
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-br from-primary/5 to-accent/5 rounded-full blur-3xl animate-pulse" />
+        <div className="absolute bottom-0 left-0 w-80 h-80 bg-gradient-to-tr from-accent/5 to-primary/5 rounded-full blur-3xl animate-pulse delay-1000" />
       </div>
 
       <div className="max-w-7xl mx-auto relative z-10">
@@ -220,7 +220,7 @@ export function Experience() {
                   <X className="h-4 w-4" />
                 </Button>
 
-                <div className="relative h-64 overflow-x-auto rounded-t-3xl">
+                <div className="relative h-64 overflow-hidden rounded-t-3xl">
                   <img
                     src={exp.carouselImage || "/placeholder.svg"}
                     alt={`${exp.title} preview`}
