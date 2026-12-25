@@ -95,6 +95,10 @@ export function SmoothCursor({
   const lastUpdateTime = useRef(Date.now());
   const previousAngle = useRef(0);
   const accumulatedRotation = useRef(0);
+  // Touch screens have no pointer to replace.
+  const [hasFinePointer] = useState(
+    () => window.matchMedia("(pointer: fine)").matches,
+  );
 
   const cursorX = useSpring(0, springConfig);
   const cursorY = useSpring(0, springConfig);
@@ -110,6 +114,8 @@ export function SmoothCursor({
   });
 
   useEffect(() => {
+    if (!hasFinePointer) return;
+
     const updateVelocity = (currentPos: Position) => {
       const currentTime = Date.now();
       const deltaTime = currentTime - lastUpdateTime.current;
@@ -178,7 +184,9 @@ export function SmoothCursor({
       document.body.style.cursor = "auto";
       if (rafId) cancelAnimationFrame(rafId);
     };
-  }, [cursorX, cursorY, rotation, scale]);
+  }, [hasFinePointer, cursorX, cursorY, rotation, scale]);
+
+  if (!hasFinePointer) return null;
 
   return (
     <motion.div

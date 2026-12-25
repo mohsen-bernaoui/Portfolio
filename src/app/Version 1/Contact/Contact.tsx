@@ -13,13 +13,7 @@ export function Contact() {
         <div className="absolute bottom-1/4 left-1/4 w-64 h-64 bg-gradient-to-tr from-primary/10 to-accent/10 rounded-full blur-3xl animate-pulse delay-1000" />
       </div>
 
-      <div >
-        <div className="flex justify-center">
-          <div>
-            <ChatSection />
-          </div>
-        </div>
-      </div>
+      <ChatSection />
     </section>
   );
 }

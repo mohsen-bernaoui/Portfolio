@@ -228,7 +228,7 @@ export function Navigation() {
             }}
             className="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50"
           >
-            <Dock className="bg-white/5 dark:bg-black/5 backdrop-blur-2xl border-white/10 shadow-2xl shadow-black/20">
+            <Dock className="gap-2 sm:gap-4 bg-white/5 dark:bg-black/5 backdrop-blur-2xl border-white/10 shadow-2xl shadow-black/20">
               {navItems.map((item) => {
                 const IconComponent = item.icon;
                 return (
@@ -241,7 +241,9 @@ export function Navigation() {
                     }`}
                     onClick={() => scrollToSection(item.id)}
                   >
-                    <IconComponent className="h-6 w-6" />
+                    <button type="button" aria-label={item.label} className="flex cursor-pointer">
+                      <IconComponent className="h-6 w-6" />
+                    </button>
                   </DockIcon>
                 );
               })}

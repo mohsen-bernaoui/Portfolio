@@ -79,7 +79,7 @@ export function About() {
                     <GraduationCap className="h-7 w-7 text-white" />
                   </div>
                   <div className="flex-1">
-                    <h3 className="font-semibold text-xl mb-3 text-foreground group-hover:text-secondary transition-colors duration-300">
+                    <h3 className="font-semibold text-xl mb-3 text-foreground group-hover:text-accent transition-colors duration-300">
                       Electronics & Automation
                     </h3>
                     <p className="text-muted-foreground mb-3 font-medium">
@@ -110,8 +110,8 @@ export function About() {
         <ScrollAnimation animation="fade-in-up" delay={600}>
           <div className="text-center">
             <div className="inline-flex items-center gap-2 bg-secondary/10 px-4 py-2 rounded-full mb-6">
-              <Users className="h-4 w-4 text-secondary" />
-              <span className="text-sm font-medium text-secondary">
+              <Users className="h-4 w-4 text-accent" />
+              <span className="text-sm font-medium text-accent">
                 Beyond Academics
               </span>
             </div>
@@ -145,9 +145,9 @@ export function About() {
                 <CardContent className="p-8">
                   <div className="flex items-center gap-4 mb-4">
                     <div className="p-2 bg-secondary/10 rounded-lg">
-                      <Heart className="h-5 w-5 text-secondary" />
+                      <Heart className="h-5 w-5 text-accent" />
                     </div>
-                    <h4 className="font-semibold text-lg text-foreground group-hover:text-secondary transition-colors duration-300">
+                    <h4 className="font-semibold text-lg text-foreground group-hover:text-accent transition-colors duration-300">
                       Formula 1 Enthusiast
                     </h4>
                   </div>

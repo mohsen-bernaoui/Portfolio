@@ -39,7 +39,7 @@ export function ChatSection() {
       icon: <Linkedin className="h-6 w-6" />,
       title: "LinkedIn",
       value: "Connect professionally",
-      href: "https://www.linkedin.com/in/mohsen-bernaoui-94846b274/",
+      href: "https://www.linkedin.com/in/mohsen-bernaoui/",
       color: "from-blue-600 via-blue-500 to-indigo-500",
       description: "Let's expand our professional network",
     },
@@ -109,7 +109,7 @@ export function ChatSection() {
       </ScrollAnimation>
 
       {/* Contact Methods Grid with increased spacing */}
-      <div className="grid md:grid-cols-2 gap-16 lg:gap-24 xl:gap-32">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 xl:gap-32">
         {contactMethods.map((method, index) => (
           <ScrollAnimation key={index} delay={200 + index * 100}>
             <Card className="group hover:shadow-2xl hover:shadow-primary/20 transition-all duration-700 hover:-translate-y-3 border-0 bg-gradient-to-br from-card/95 to-card/70 backdrop-blur-xl overflow-hidden relative max-w-2xl mx-auto">
@@ -117,8 +117,8 @@ export function ChatSection() {
               <div className="absolute inset-0 bg-gradient-to-br from-transparent via-accent/5 to-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
 
-              <CardContent className={`relative z-10 ${method.title === "Email" ? "p-16 lg:p-20" : "p-14 lg:p-18"}`}>
-                <div className="flex items-center gap-8">
+              <CardContent className="relative z-10 p-6 xl:p-12">
+                <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center xl:gap-8">
                   {/* Icon */}
                   <div className="relative">
                     <div
@@ -135,7 +135,7 @@ export function ChatSection() {
                   </div>
 
                   {/* Content */}
-                  <div className="flex-1 space-y-3">
+                  <div className="w-full min-w-0 space-y-3 sm:flex-1">
                     <div className="flex items-center gap-3">
                       <h4 className="font-bold text-2xl group-hover:text-accent transition-colors duration-300">
                         {method.title}
@@ -149,17 +149,17 @@ export function ChatSection() {
 
                     <a
                       href={method.href}
-                      className="inline-flex items-center gap-3 text-accent hover:text-accent/80 transition-all duration-300 font-semibold text-xl group/link bg-accent/10 hover:bg-accent/20 px-4 py-2 rounded-xl"
+                      className="inline-flex items-center gap-3 text-accent hover:text-accent/80 transition-all duration-300 font-semibold text-base xl:text-xl max-w-full group/link bg-accent/10 hover:bg-accent/20 px-4 py-2 rounded-xl"
                     >
-                      <span className="group-hover/link:text-primary transition-colors duration-300">
+                      <span className="min-w-0 break-words [overflow-wrap:anywhere] group-hover/link:text-primary transition-colors duration-300">
                         {method.value}
                       </span>
-                      <ArrowUpRight className="h-5 w-5 group-hover/link:translate-x-1 group-hover/link:-translate-y-1 transition-transform duration-300 group-hover/link:text-primary" />
+                      <ArrowUpRight className="h-5 w-5 shrink-0 group-hover/link:translate-x-1 group-hover/link:-translate-y-1 transition-transform duration-300 group-hover/link:text-primary" />
                     </a>
                   </div>
 
                   {/* Animated sparkles */}
-                  <div className="opacity-0 group-hover:opacity-100 transition-all duration-500 transform group-hover:scale-125">
+                  <div className="hidden xl:block absolute right-6 top-6 opacity-0 group-hover:opacity-100 transition-all duration-500 transform group-hover:scale-125">
                     <div className="relative">
                       <Sparkles className="h-8 w-8 text-accent animate-spin" style={{ animationDuration: "3s" }} />
                       <div className="absolute inset-0 animate-ping">
@@ -191,7 +191,7 @@ export function ChatSection() {
 
           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-accent/5 to-transparent animate-pulse" />
 
-          <CardContent className="p-10 relative z-10">
+          <CardContent className="p-5 md:p-10 relative z-10">
             <div className="text-center mb-10">
               <div className="inline-flex items-center gap-4 mb-6 p-4 rounded-2xl bg-gradient-to-r from-accent/20 to-primary/20 backdrop-blur-sm border border-accent/30">
                 <div className="w-12 h-12 bg-gradient-to-r from-accent via-primary to-accent rounded-2xl flex items-center justify-center shadow-lg relative">
@@ -207,7 +207,7 @@ export function ChatSection() {
               </div>
             </div>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {availability.map((item, index) => (
                 <div
                   key={index}

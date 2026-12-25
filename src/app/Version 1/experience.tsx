@@ -16,14 +16,16 @@ import {
 } from "lucide-react";
 import { ScrollAnimation } from "./scroll-animation";
 import { AppleCardsCarousel } from "@/components/ui/apple-cards-carousel";
-import { useOutsideClick } from "@/hooks/use-outside-click";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
 export function Experience() {
-  const [expandedCards, setExpandedCards] = useState<number[]>([]);
-  const modalRef0 = useRef<HTMLDivElement>(null);
-  const modalRef1 = useRef<HTMLDivElement>(null);
-  const modalRef2 = useRef<HTMLDivElement>(null);
-  const modalRef3 = useRef<HTMLDivElement>(null);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
 
   const experiences = [
     {
@@ -134,26 +136,11 @@ export function Experience() {
     },
   ];
 
-  const modalRefs = [modalRef0, modalRef1, modalRef2, modalRef3];
-
-  useOutsideClick(modalRef0, () =>
-    setExpandedCards((prev) => prev.filter((i) => i !== 0))
-  );
-  useOutsideClick(modalRef1, () =>
-    setExpandedCards((prev) => prev.filter((i) => i !== 1))
-  );
-  useOutsideClick(modalRef2, () =>
-    setExpandedCards((prev) => prev.filter((i) => i !== 2))
-  );
-  useOutsideClick(modalRef3, () =>
-    setExpandedCards((prev) => prev.filter((i) => i !== 3))
-  );
-
-  const toggleCard = (index: number) => {
-    setExpandedCards((prev) =>
-      prev.includes(index) ? prev.filter((i) => i !== index) : [...prev, index]
-    );
+  const openCard = (index: number) => {
+    openerRef.current = document.activeElement as HTMLElement | null;
+    setOpenIndex(index);
   };
+  const exp = openIndex === null ? null : experiences[openIndex];
 
   const cards = experiences.map((exp, index) => ({
     category: exp.type,
@@ -198,27 +185,29 @@ export function Experience() {
           </div>
         </ScrollAnimation>
 
-        <AppleCardsCarousel items={cards} onCardClick={toggleCard} />
+        <AppleCardsCarousel items={cards} onCardClick={openCard} />
 
-        {expandedCards.map((cardIndex) => {
-          const exp = experiences[cardIndex];
-          return (
-            <div
-              key={cardIndex}
-              className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+        {exp && (
+          <Dialog open onOpenChange={(open) => !open && setOpenIndex(null)}>
+            <DialogContent
+              showCloseButton={false}
+              aria-describedby={undefined}
+              onCloseAutoFocus={(event) => {
+                event.preventDefault();
+                openerRef.current?.focus();
+              }}
+              className="block p-0 gap-0 sm:max-w-4xl max-h-[95vh] overflow-y-auto bg-white dark:bg-neutral-900 rounded-3xl shadow-2xl border border-gray-200 dark:border-neutral-700"
             >
-              <div
-                ref={modalRefs[cardIndex]}
-                className="relative w-full max-w-4xl max-h-[95vh] overflow-y-auto bg-white dark:bg-neutral-900 rounded-3xl shadow-2xl border border-gray-200 dark:border-neutral-700"
-              >
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => toggleCard(cardIndex)}
-                  className="absolute top-4 right-4 z-10 h-8 w-8 p-0 rounded-full bg-white/90 dark:bg-neutral-800/90 hover:bg-white dark:hover:bg-neutral-800 shadow-lg"
-                >
-                  <X className="h-4 w-4" />
-                </Button>
+                <DialogClose asChild>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    aria-label="Close"
+                    className="absolute top-4 right-4 z-10 h-8 w-8 p-0 rounded-full bg-white/90 dark:bg-neutral-800/90 hover:bg-white dark:hover:bg-neutral-800 shadow-lg"
+                  >
+                    <X className="h-4 w-4" />
+                  </Button>
+                </DialogClose>
 
                 <div className="relative h-64 overflow-hidden rounded-t-3xl">
                   <img
@@ -241,9 +230,9 @@ export function Experience() {
                         {exp.type}
                       </Badge>
                     </div>
-                    <h3 className="text-3xl font-bold text-white mb-1">
+                    <DialogTitle className="text-3xl leading-9 font-bold text-white mb-1">
                       {exp.title}
-                    </h3>
+                    </DialogTitle>
                     <div className="flex items-center gap-2 text-white/90">
                       <Building className="h-4 w-4" />
                       <span className="font-medium">{exp.company}</span>
@@ -319,10 +308,9 @@ export function Experience() {
                     </div>
                   </div>
                 </div>
-              </div>
-            </div>
-          );
-        })}
+            </DialogContent>
+          </Dialog>
+        )}
       </div>
     </section>
   );

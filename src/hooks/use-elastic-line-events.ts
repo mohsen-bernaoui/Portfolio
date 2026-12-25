@@ -25,6 +25,9 @@ export function useElasticLineEvents(
   useEffect(() => {
     if (containerRef.current) {
       const { width, height } = dimensions
+      // Before measurement, pointer and size are both zero and would read as a grab.
+      if (!width || !height) return
+
       const x = mousePosition.x
       const y = mousePosition.y
 

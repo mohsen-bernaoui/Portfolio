@@ -3,10 +3,6 @@ export function Competencies() {
   return (
     <ScrollAnimation animation="fade-in-up" delay={600}>
       <div className="mt-16 relative">
-        {/* Animated background elements - only visible on hover */}
-        <div className="absolute -top-20 -left-20 w-96 h-96 bg-primary/10 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
-        <div className="absolute -bottom-20 -right-20 w-80 h-80 bg-accent/10 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-1000 delay-300" />
-
         <div className="max-w-5xl mx-auto group relative">
           {/* Content */}
           <div className="relative z-10 p-8 md:p-10">
