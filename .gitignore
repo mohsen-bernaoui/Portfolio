@@ -17,6 +17,9 @@ dist-ssr
 .claude/
 .codegraph/
 
+# Private notes, resume sources and phone number
+Portfolio-Documentation/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
