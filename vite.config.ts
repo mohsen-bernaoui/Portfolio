@@ -8,13 +8,14 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "./src"),
+      "@": path.resolve(import.meta.dirname, "./src"),
     },
-  }, build: {
-    sourcemap: true,
   },
-  esbuild: {
-    // This will ignore TypeScript errors during build
-    legalComments: 'none'
-  }
+  // Vite does not type-check, so TypeScript errors do not fail the build.
+  build: {
+    sourcemap: true,
+    rolldownOptions: {
+      output: { comments: { legal: false } },
+    },
+  },
 })
