@@ -11,19 +11,18 @@ import {
 } from "lucide-react";
 import { AnimatedBackground } from "./animated-background";
 import { ScrollAnimation } from "./scroll-animation";
-import { useEffect, useState } from "react";
+
+const resumes = [
+  { label: "Full-Stack Resume", file: "Mohsen_Bernaoui_FullStack_Resume_2026.pdf" },
+  { label: "Java Resume", file: "Mohsen_Bernaoui_SpringBoot_Angular_Resume_2026.pdf" },
+  { label: "AI Resume", file: "Mohsen_Bernaoui_AI_Engineer_Resume_2026.pdf" },
+];
 
 export function Hero() {
-  const [isVisible, setIsVisible] = useState(false);
-  const imgurl ="https://scontent.ftun1-2.fna.fbcdn.net/v/t39.30808-6/484013530_3238398496298350_3711028843072485421_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=a5f93a&_nc_ohc=EQ-fqCPJV1IQ7kNvwGS_gE3&_nc_oc=AdmSvgVkxEulEc4Ll4or-Eh8qxJVZGdNiewF_jTi-bukUF3i8iZLcmcyxXIaA9VX9gw&_nc_zt=23&_nc_ht=scontent.ftun1-2.fna&_nc_gid=5zYXGXVfTRETOhX9jVHBTQ&oh=00_AfWZ9MJ5QUOHcovb2f0G7io-A4YgjmjIjsYnTiUBaLmKZQ&oe=68BCBE12"
-  useEffect(() => {
-    setIsVisible(true);
-  }, []);
-
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 overflow-hidden"
+      className="relative min-h-screen flex items-center justify-center px-4 py-20 sm:px-6 lg:px-8 overflow-hidden"
     >
       <AnimatedBackground />
 
@@ -48,8 +47,10 @@ export function Hero() {
               <div className="absolute inset-0 bg-gradient-to-br from-accent via-secondary to-accent rounded-full animate-gradient animate-pulse-glow" />
               <div className="relative w-full h-full rounded-full bg-gradient-to-br from-accent to-secondary flex items-center justify-center text-4xl font-bold text-white shadow-2xl">
                 <img
-                  src={imgurl}
-                  alt="my picture"
+                  src="/mohsen-bernaoui.jpg"
+                  alt="Mohsen Bernaoui"
+                  width={128}
+                  height={128}
                   className="w-full h-full object-cover rounded-full"
                 />
               </div>
@@ -58,18 +59,12 @@ export function Hero() {
               </div>
             </div>
 
-            <h1
-              className={`text-4xl sm:text-6xl font-bold text-primary mb-4 text-balance transition-all duration-1000 ${
-                isVisible ? "animate-typing" : ""
-              }`}
-            >
-              <h1 className="text-6xl md:text-8xl font-light tracking-tight text-balance mb-6">
-                Hi, I'm <span className="text-accent">Mohsen</span>
-              </h1>
+            <h1 className="text-6xl md:text-8xl font-light tracking-tight text-primary text-balance mb-6">
+              Hi, I'm <span className="text-accent">Mohsen</span>
             </h1>
 
             <ScrollAnimation animation="fade-in-up" delay={500}>
-              <p className="text-xl sm:text-2xl text-muted mb-6 text-balance bg-gradient-to-r from-accent to-secondary bg-clip-text text-transparent font-semibold">
+              <p className="text-xl sm:text-2xl mb-6 text-balance bg-gradient-to-r from-accent to-secondary bg-clip-text text-transparent font-semibold">
                 Full-Stack Software Engineer
               </p>
             </ScrollAnimation>
@@ -78,7 +73,7 @@ export function Hero() {
               <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8 text-pretty leading-relaxed">
                 Specialized in{" "}
                 <span className="text-accent font-semibold">MERN stack</span>,{" "}
-                <span className="text-secondary font-semibold">
+                <span className="text-foreground font-semibold">
                   microservices architecture
                 </span>
                 , DevOps practices, and AI/ML integration. Passionate about
@@ -109,21 +104,27 @@ export function Hero() {
                 View Projects
               </a>
             </Button>
-            <Button
-              variant="outline"
-              asChild
-              className="hover-lift bg-transparent"
-            >
-              <a href="/resume.pdf" target="_blank" rel="noreferrer">
-                <Download className="w-4 h-4 mr-2" />
-                Resume
-              </a>
-            </Button>
+          </div>
+          <div className="flex flex-wrap justify-center gap-3 mb-8">
+            {resumes.map((resume) => (
+              <Button
+                key={resume.file}
+                variant="outline"
+                size="sm"
+                asChild
+                className="hover-lift bg-transparent"
+              >
+                <a href={`/resumes/${resume.file}`} download>
+                  <Download className="w-4 h-4 mr-2" />
+                  {resume.label}
+                </a>
+              </Button>
+            ))}
           </div>
         </ScrollAnimation>
 
         <ScrollAnimation animation="fade-in-up" delay={1200}>
-          <div className="flex justify-center items-center gap-8 text-blue-400">
+          <div className="flex flex-wrap justify-center items-center gap-x-8 gap-y-3 text-blue-400">
             <div className="flex items-center gap-2 hover:text-accent transition-all duration-300 hover:scale-110">
               <MapPin className="h-4 w-4" />
               <span>Tunisia</span>
@@ -136,7 +137,7 @@ export function Hero() {
               <span>Email</span>
             </a>
             <a
-              href="https://www.linkedin.com/in/mohsen-bernaoui-94846b274/"
+              href="https://www.linkedin.com/in/mohsen-bernaoui/"
               className="flex items-center gap-2 hover:text-accent transition-all duration-300 hover:scale-110 hover-glow"
             >
               <Linkedin className="h-4 w-4" />

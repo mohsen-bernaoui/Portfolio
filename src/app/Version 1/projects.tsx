@@ -105,9 +105,9 @@ export function Projects() {
       description:
         "Architected and developed a full-stack web application for managing professional opportunities, featuring real-time job matching and automated application tracking.",
       impact:
-        "Achieved 85.5% test coverage and automated 90% of application tracking processes",
+        "Achieved 85% test coverage and automated 90% of application tracking processes",
       features: [
-        "DevOps CI/CD pipelines with Jenkins, SonarQube (85.5% test coverage)",
+        "DevOps CI/CD pipelines with Jenkins, SonarQube (85% test coverage)",
         "Web scraping for global data analysis with automated data processing",
         "AI-powered chatbot integration with natural language processing",
         "Collaborative filtering recommendation system with ML algorithms",
@@ -130,7 +130,7 @@ export function Projects() {
       icon: <Sparkles className="h-6 w-6" />,
       gradient: "from-blue-500 via-cyan-500 to-blue-600",
       metrics: [
-        { label: "Test Coverage", value: "85.5%" },
+        { label: "Test Coverage", value: "85%" },
         { label: "Automation", value: "90%" },
         { label: "Performance", value: "+40%" },
       ],
