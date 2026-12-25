@@ -1,0 +1,33 @@
+# Mohsen Bernaoui
+
+> Full-stack developer in Tunis. Works with React, TypeScript, Node.js, Java with Spring Boot, and self-hosted AI.
+
+In Mohsen Bernaoui's words: "I build web platforms end to end with React, Node.js and Java. Recent work: an ESG reporting platform with about 200 API endpoints, connectors for three online store systems, and AI that runs on self-hosted models."
+
+- Location: Tunis, Tunisia
+- Languages: Arabic (native), French (native), English (fluent)
+- Contact: Mohsen.Bernaoui@gmail.com
+
+## Start here
+
+- [Everything on the site as plain text](/llms-full.txt): projects, experience, skills and education
+- [Portfolio](/): the page itself
+
+## Projects
+
+- [ESG reporting platform](/projects/esg-reporting-platform/): Companies register, get their legal documents verified, then follow their environmental, social and governance figures and export the reports.
+- [Self-hosted AI for ESG data](/projects/self-hosted-ai/): Forecasts sustainability figures and explains them in French, using small open models on the platform's own servers.
+- [E-commerce integration suite](/projects/ecommerce-integrations/): Three store connectors that stream orders, customers, products and coupons to one central marketing API.
+- [Professional opportunities platform](/projects/job-platform/): A job platform with real-time notifications and messaging, application tracking and AI help with resumes.
+- [Freelance marketplace](/projects/java-microservices-marketplace/): A marketplace split into services for categories, offers, orders and reviews, with central sign-in.
+
+## Resumes
+
+- [Full-stack resume](/resumes/Mohsen_Bernaoui_FullStack_Resume_2026.pdf): PDF
+- [Java and Spring Boot resume](/resumes/Mohsen_Bernaoui_SpringBoot_Angular_Resume_2026.pdf): PDF
+- [AI engineer resume](/resumes/Mohsen_Bernaoui_AI_Engineer_Resume_2026.pdf): PDF
+
+## Optional
+
+- [LinkedIn](https://www.linkedin.com/in/mohsen-bernaoui/)
+- [GitHub](https://github.com/mohsen-bernaoui)

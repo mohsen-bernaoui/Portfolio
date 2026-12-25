@@ -14,7 +14,7 @@ export function Hero() {
           </h1>
           <p className="mt-4 text-xl font-semibold md:text-2xl">{role}</p>
           <p className="mt-4 max-w-[52ch] text-lg text-field-muted">{intro}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="enter mt-8 flex flex-wrap gap-3">
             <Button asChild size="lg" variant="onField">
               <a href={`mailto:${email}`}>Email me</a>
             </Button>
@@ -22,7 +22,7 @@ export function Hero() {
               <a href="#work">See my work</a>
             </Button>
           </div>
-          <div className="mt-10">
+          <div className="enter mt-10 [--step:1]">
             <ResumeLinks />
           </div>
         </div>
@@ -32,7 +32,7 @@ export function Hero() {
           width={photo.size}
           height={photo.size}
           fetchPriority="high"
-          className="order-first aspect-[4/5] w-28 rounded-t-full rounded-b-lg object-cover md:order-2 md:w-full md:max-w-sm md:justify-self-end"
+          className="door order-first aspect-[4/5] w-28 rounded-t-full rounded-b-lg object-cover md:order-2 md:w-full md:max-w-sm md:justify-self-end"
         />
       </div>
     </section>

@@ -1,2 +1,3 @@
+# AI assistants: /llms.txt has a summary, /llms-full.txt has everything.
 User-agent: *
 Allow: /

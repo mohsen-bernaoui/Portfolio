@@ -1,9 +1,14 @@
 import { Section } from "@/components/Section"
-import { education, outsideWork, spokenLanguages } from "@/content/profile"
+import { education, outsideWork, profile, spokenLanguages } from "@/content/profile"
 
 export function About() {
   return (
-    <Section id="about" title="Education and more" className="bg-wash">
+    <Section id="about" title="About me" className="bg-wash">
+      <div className="mb-14 max-w-[62ch] space-y-4 text-lg">
+        {profile.about.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+      </div>
       <div className="grid gap-12 md:grid-cols-2">
         <div>
           <h3 className="display text-xl">Education</h3>
@@ -26,7 +31,7 @@ export function About() {
             ))}
           </ul>
           <p className="mt-5">
-            <span className="font-semibold">Languages:</span> {spokenLanguages}
+            <span className="font-semibold">Languages:</span> {spokenLanguages.map(({ language, level }) => `${language} (${level})`).join(", ")}
           </p>
         </div>
       </div>

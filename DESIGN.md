@@ -14,9 +14,14 @@ One static page about one person. The work and the facts lead; the styling stays
 
 ## Rules
 
-- No particles, large blurs, endless animation or custom cursor. The only motion is the button
-  press and smooth scrolling, and both respect reduced motion.
+- No particles, large blurs, endless animation, custom cursor or fade-ups on scroll.
+- Motion has a job or it goes. There are five: the portrait opens like a door on arrival, one signal
+  runs through a diagram to show the direction data travels, a problem list opens to its height,
+  the header line shows reading progress, and buttons answer a press. All but the progress line
+  stop under reduced motion.
+- The name and introduction never wait for an animation, and nothing is hidden until a script runs.
 - No number or claim that a resume or a project note does not support.
-- The page is rendered at build time and ships no React to the browser. A feature that needs state
-  or event handlers means adding hydration first.
+- The page is rendered at build time and ships no React to the browser. A React feature that needs state
+  means adding hydration first. Two small scripts, `src/flow-signal.ts` and `src/copy-email.ts`,
+  only add to a page that already works.
 - Targets stay at least 24px high, focus stays visible, and nothing may scroll sideways at 320px.

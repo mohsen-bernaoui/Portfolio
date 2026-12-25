@@ -30,6 +30,7 @@
 }
 
 @theme inline {
+  --ease-arrive: cubic-bezier(0.16, 1, 0.3, 1);
   --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
   --color-background: var(--paper);
   --color-foreground: var(--ink);
@@ -54,6 +55,8 @@
 
   html {
     scroll-padding-top: 4rem;
+    /* Lets a disclosure animate to its natural height. */
+    interpolate-size: allow-keywords;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -143,6 +146,122 @@
   @media (forced-colors: active) {
     .flow > li + li::before {
       background: CanvasText;
+    }
+  }
+
+  /* Reading progress, drawn on the header's lower edge. It shows position, so it stays with reduced motion. */
+  @supports (animation-timeline: scroll()) {
+    .progress::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 2px;
+      background: var(--blue);
+      transform-origin: left;
+      animation: progress 1ms linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+
+  .solved summary {
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .solved summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .solved[open] .chevron {
+    transform: rotate(180deg);
+  }
+
+  /* All other motion. Nothing here hides content: without it the page is simply still. */
+  @media (prefers-reduced-motion: no-preference) {
+    /* The opening: the portrait comes into view like a door sliding up, then the actions
+       settle. The name and introduction never wait: they are what the visitor came to read. */
+    .door {
+      animation: door 700ms var(--ease-arrive) backwards;
+    }
+
+    .enter {
+      animation: enter 500ms var(--ease-arrive) backwards;
+      animation-delay: calc(var(--step, 0) * 100ms + 100ms);
+    }
+
+    .chevron {
+      transition: transform 200ms var(--ease-arrive);
+    }
+
+    .solved::details-content {
+      block-size: 0;
+      overflow: hidden;
+      transition:
+        block-size 200ms var(--ease-arrive),
+        content-visibility 200ms allow-discrete;
+    }
+
+    .solved[open]::details-content {
+      block-size: auto;
+    }
+
+    /* One signal runs down the diagram: a dot crosses each connector, then the stage it reaches lights up. */
+    .signal > li {
+      position: relative;
+    }
+
+    .signal > li + li::after {
+      content: "";
+      position: absolute;
+      top: -3px;
+      left: calc(50% - 4px);
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--blue);
+      opacity: 0;
+      animation: travel 300ms linear calc(var(--stage) * 450ms - 150ms);
+    }
+
+    .signal .node {
+      animation: arrive 700ms ease-out calc(var(--stage) * 450ms + 150ms);
+    }
+  }
+
+  @keyframes progress {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  @keyframes door {
+    from {
+      clip-path: inset(100% 0 0);
+    }
+  }
+
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+
+  @keyframes travel {
+    from {
+      opacity: 1;
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(1.25rem);
+    }
+  }
+
+  @keyframes arrive {
+    20% {
+      border-color: var(--blue);
+      background-color: color-mix(in oklab, var(--blue) 14%, var(--paper));
     }
   }
 

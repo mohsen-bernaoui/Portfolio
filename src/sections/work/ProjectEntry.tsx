@@ -1,11 +1,15 @@
-import type { Project } from "@/content/projects"
+import { projectPath, type Project } from "@/content/projects"
 import { FlowDiagram } from "./FlowDiagram"
 
+/** A project on the home page: enough to judge it, with the full story on its own page. */
 export function ProjectEntry({ project }: { project: Project }) {
-  const { title, context, dates, summary, facts, stack, flow } = project
+  const { id, title, context, dates, summary, facts, solved, stack, flow } = project
 
   return (
-    <article className="grid grid-cols-[minmax(0,1fr)] gap-8 border-t py-10 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:gap-14 md:py-14">
+    <article
+      id={id}
+      className="grid grid-cols-[minmax(0,1fr)] items-start gap-8 border-t py-10 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:gap-14 md:py-14"
+    >
       <div>
         <h3 className="display text-2xl md:text-3xl">{title}</h3>
         <p className="mt-2 text-sm font-semibold text-muted-foreground">
@@ -20,6 +24,11 @@ export function ProjectEntry({ project }: { project: Project }) {
         <p className="mt-5 text-sm font-medium">
           <span className="sr-only">Built with: </span>
           {stack.join(" · ")}
+        </p>
+        <p className="mt-5">
+          <a href={projectPath(id)} className="link inline-block py-1.5 text-lg font-semibold">
+            {solved.length} problems and how I solved them<span className="sr-only"> in {title}</span>
+          </a>
         </p>
       </div>
       <FlowDiagram title={title} flow={flow} />

@@ -4,7 +4,11 @@ export const profile = {
   name: "Mohsen Bernaoui",
   role: "Full-stack developer in Tunis",
   intro:
-    "I build web platforms with React, TypeScript and Node.js, services in Java with Spring Boot, and AI features with RAG and LLM APIs. I have been freelancing since July 2025.",
+    "I build web platforms end to end with React, Node.js and Java. Recent work: an ESG reporting platform with about 200 API endpoints, connectors for three online store systems, and AI that runs on self-hosted models.",
+  about: [
+    "I studied electronics and automation before software engineering. Since then I have mostly worked on systems made of parts that have to keep working together: store connectors, AI services, platforms with several kinds of user.",
+    "So I plan for the bad day early. What happens when a service is down, when the same message arrives twice, or when a model is slow? You can read those answers on each project's page.",
+  ],
   location: "Tunis, Tunisia",
   email: "Mohsen.Bernaoui@gmail.com",
   linkedin: "https://www.linkedin.com/in/mohsen-bernaoui/",
@@ -12,11 +16,15 @@ export const profile = {
   photo: { src: "/mohsen-bernaoui.jpg", alt: "Portrait of Mohsen Bernaoui", size: 480 },
 }
 
-export const resumes = [
-  { label: "Full-stack", file: "Mohsen_Bernaoui_FullStack_Resume_2026.pdf" },
-  { label: "Java and Spring Boot", file: "Mohsen_Bernaoui_SpringBoot_Angular_Resume_2026.pdf" },
-  { label: "AI engineer", file: "Mohsen_Bernaoui_AI_Engineer_Resume_2026.pdf" },
+export type ResumeId = "full-stack" | "java" | "ai"
+
+export const resumes: { id: ResumeId; label: string; file: string }[] = [
+  { id: "full-stack", label: "Full-stack", file: "Mohsen_Bernaoui_FullStack_Resume_2026.pdf" },
+  { id: "java", label: "Java and Spring Boot", file: "Mohsen_Bernaoui_SpringBoot_Angular_Resume_2026.pdf" },
+  { id: "ai", label: "AI engineer", file: "Mohsen_Bernaoui_AI_Engineer_Resume_2026.pdf" },
 ]
+
+export const resumePath = (id: ResumeId) => `/resumes/${resumes.find((resume) => resume.id === id)!.file}`
 
 export const education = [
   { title: "Engineering Degree in Software Engineering", school: "Esprit, Ariana", dates: "Sep 2022 to Jul 2025" },
@@ -33,4 +41,8 @@ export const outsideWork = [
   "Follows Formula 1 engineering and technology.",
 ]
 
-export const spokenLanguages = "Arabic and French (native), English (fluent)"
+export const spokenLanguages = [
+  { language: "Arabic", level: "native" },
+  { language: "French", level: "native" },
+  { language: "English", level: "fluent" },
+]

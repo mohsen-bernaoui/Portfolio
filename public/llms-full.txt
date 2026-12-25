@@ -1,0 +1,269 @@
+# Mohsen Bernaoui
+
+> Full-stack developer in Tunis. Works with React, TypeScript, Node.js, Java with Spring Boot, and self-hosted AI.
+
+I build web platforms end to end with React, Node.js and Java. Recent work: an ESG reporting platform with about 200 API endpoints, connectors for three online store systems, and AI that runs on self-hosted models.
+
+- Location: Tunis, Tunisia
+- Languages: Arabic (native), French (native), English (fluent)
+- Email: Mohsen.Bernaoui@gmail.com
+- LinkedIn: https://www.linkedin.com/in/mohsen-bernaoui/
+- GitHub: https://github.com/mohsen-bernaoui
+
+## Roles
+
+- Full-stack developer: One ESG platform from the database to the PDF report: about 200 API endpoints and a React app for four kinds of user.
+- AI engineer: Explanations and forecasts from open models on the platform's own servers, with no outside AI provider.
+- Java developer: A marketplace split into Spring Boot services, with one gateway, service discovery and a separate payment service.
+- Integration developer: Shopify, WooCommerce and PrestaShop connected to one API, built for the day that API is down.
+
+## Projects
+
+### ESG reporting platform
+
+Software engineering internship, Jan to Jul 2025
+
+Companies register, get their legal documents verified, then follow their environmental, social and governance figures and export the reports.
+
+- About 200 API endpoints and 12+ interactive dashboards over 50+ time-series metrics.
+- Led the move from a monolith to 3 containerized FastAPI services behind an Nginx gateway.
+- Document validation cut admin approval time from days to hours.
+- A drag-and-drop report builder that exports to A4 PDF.
+
+- Problem: New users, employees, owners and administrators each need a different application. Solution: One codebase with a separate route tree and navigation for each of them, on the site and in the API.
+- Problem: The nightly sync can run twice and must not store the same figures twice. Solution: Every write updates the existing record for that metric, or creates it if there is none.
+- Problem: One failing model could stop the whole night's work. Solution: Each model is handled on its own: the error is logged and the job moves on to the next.
+- Problem: Long reports have to break cleanly across printed pages. Solution: Each section is drawn separately and then placed on an A4 page.
+
+Four kinds of user:
+
+- New users find a company to join, or add their own.
+- Employees see their company, their requests and their dashboard.
+- Owners handle employees, join and promotion requests, verification documents, ESG metrics and permissions.
+- Administrators check companies and their documents before they can use the platform.
+
+How the code is organized:
+
+- API routes and controllers are grouped by who uses them, so each space can change on its own.
+- The front end keeps shared state in Redux Toolkit and server data in React Query, with one file of hooks per subject and more than 100 queries and updates.
+- Models are trained and served differently for each pillar, so each pillar has its own FastAPI service.
+- All model metrics share one base structure in MongoDB, with a collection per pillar.
+
+How it connects: React app -> Express API -> Nginx gateway -> Environment and Social and Governance
+
+Built with: React, TypeScript, Redux Toolkit, Node.js, Express, FastAPI, MongoDB, Docker
+
+### Self-hosted AI for ESG data
+
+Part of the ESG internship, Jan to Jul 2025
+
+Forecasts sustainability figures and explains them in French, using small open models on the platform's own servers.
+
+- Answers are grounded in ESG reference documents, stored in ChromaDB by pillar.
+- Llama 3.2, Qwen3 and SmolLM2 run on Ollama, one container per model.
+- 55 saved ensemble models forecast indicators organized by GRI standard.
+
+- Problem: Company data should not go to an outside AI provider. Solution: Small open models served in-house, which also keeps the cost low.
+- Problem: Generating text on ordinary processors is slow. Solution: Explanations are written by a nightly job and stored, so nobody waits for them on screen.
+- Problem: Small models drift or make things up. Solution: The prompt is limited to the supplied figures and short extracts from the documents.
+- Problem: Many indicators have only one value a year to learn from. Solution: Short history windows, simple models in the mix, and several models combined by their past error.
+
+From document to explanation:
+
+- ESG reference documents are converted from PDF to clean text.
+- The text is cut into overlapping pieces, preferring paragraph and sentence ends.
+- Each piece is turned into an embedding and stored in ChromaDB, in one collection per pillar.
+- A question finds the closest pieces. The model receives the figures first, then up to two short extracts.
+- If the search fails, the answer continues without extracts and says so in the response.
+
+How the forecasts are made:
+
+- Feature selection, short history windows and a split by time, so a model is never tested on its own past.
+- Model families compared: SARIMAX, linear regression, random forest, XGBoost and LSTM.
+- Each pillar ships as its own Docker image, behind one Nginx gateway.
+
+How it connects: ESG documents and Metrics and forecasts -> Search in ChromaDB -> Open model on Ollama -> Explanation in French
+
+Built with: Python, FastAPI, ChromaDB, Ollama, LangChain, scikit-learn, Darts, Docker
+
+### E-commerce integration suite
+
+Independent product
+
+Three store connectors that stream orders, customers, products and coupons to one central marketing API.
+
+- A Shopify app in TypeScript, and WooCommerce and PrestaShop connectors in PHP.
+- First-time sync of a store's history, then live events.
+- GDPR webhooks, encrypted API keys, merchant dashboards and Prometheus metrics.
+
+- Problem: Anyone could send a fake order to a public address. Solution: The signature of every Shopify request is checked before it is processed.
+- Problem: Shopify can deliver the same event more than once. Solution: Each delivery ID is stored and checked, so repeats are skipped.
+- Problem: The receiving server can go down. Solution: Three attempts with growing delays. After five failures the app stops sending and tests again a minute later.
+- Problem: An event that still fails must not disappear. Solution: It is saved, and can be sent again from the logs page.
+
+The three connectors:
+
+- Shopify: an app in TypeScript with account linking, webhook logs, charts, and health and metrics endpoints.
+- WooCommerce: a PHP plugin with batched history sync, recovery of stuck syncs, a failure log and API keys encrypted with AES-256.
+- PrestaShop: a PHP module with about 30 hooks, signed requests and full or partial sync in batches of 250.
+
+The API they talk to:
+
+- About 80 endpoints: connecting a store, replacing its key, one route per event, and bulk sync.
+- Each store has its own key, which can be replaced without reconnecting the others.
+- Redis remembers events for 7 days and refuses repeats.
+- A second sync is refused while one is already running.
+
+How it connects: Shopify and WooCommerce and PrestaShop -> Verify, de-duplicate, retry -> Marketing API
+
+Built with: TypeScript, React Router, Shopify Polaris, Prisma, PostgreSQL, PHP, Docker, GitHub Actions
+
+### Professional opportunities platform
+
+Team engineering project, Jan to May 2024
+
+A job platform with real-time notifications and messaging, application tracking and AI help with resumes.
+
+- My part included the resume-to-profile import and the job-market data collection.
+- Job recommendations scored on skills, location and past interactions.
+- Jenkins and SonarQube pipelines with Jest tests at 85% coverage.
+
+- Problem: Filling in a profile by hand is tedious. Solution: Upload a PDF resume: a language model reads it and fills in education, experience, projects and skills.
+- Problem: Imported data must not repeat what the profile already holds. Solution: Projects are matched by title, education by degree and school, and duplicate skills are dropped.
+- Problem: Job descriptions are free text, so nobody can see which skills are in demand. Solution: A dictionary of 474 skills picks them out of public listings and feeds the charts and exports.
+
+Resume import, my part:
+
+- The PDF is uploaded and its text extracted.
+- A Mixtral model on Groq receives the text and the current profile, and must answer in strict JSON.
+- The answer is merged into the profile and saved, and “present” becomes today's date.
+
+Job-market data, my part:
+
+- Public job listings are collected by place and keyword, with retries.
+- A second pass opens each job for its description, seniority and industry.
+- Charts show the top skills, companies, places and seniority levels, with export to PDF, CSV and Excel.
+
+What the team's platform does:
+
+- Sign-in with email, Google, GitHub or LinkedIn.
+- Profiles, offers, applications, a calendar and dashboards.
+- Notifications and messages in real time, and a chatbot that knows the user's profile.
+
+How it connects: Resume PDF -> Text extraction -> Groq language model -> Candidate profile
+
+Built with: React, Node.js, MongoDB, Socket.IO, Groq, Jenkins, Docker, Azure
+
+### Freelance marketplace
+
+Java microservices project, Oct to Dec 2023
+
+A marketplace split into services for categories, offers, orders and reviews, with central sign-in.
+
+- Spring Cloud Gateway and Eureka discovery in front of Spring Boot services.
+- A Node.js payment service using Stripe.
+- Keycloak (OAuth 2.0) for authentication.
+
+- Problem: Services have to find each other when addresses change. Solution: Each one registers with Eureka and is looked up by name.
+- Problem: The client should not need to know how many services there are. Solution: One gateway address that routes each request to the right service.
+- Problem: Each service should be deployable on its own. Solution: A Dockerfile per service, and one Compose file to run them together.
+
+The services:
+
+- Categories, offers, orders and reviews: one Spring Boot service each.
+- A gateway as the single entry point, and Eureka as the address book.
+- Payments in Node.js with Stripe, with its own MongoDB database.
+
+From one application to several:
+
+- An earlier version held the same subjects in one Spring Boot application.
+- Splitting it gave each subject its own code and its own container.
+- Each API is described with OpenAPI.
+
+How it connects: Angular app -> Spring Cloud Gateway -> Spring Boot services and Node.js payments -> MySQL and MongoDB
+
+Built with: Java, Spring Boot, Spring Cloud, Angular, Node.js, Keycloak, MySQL, Docker
+
+### More projects
+
+- Fitness coaching platform: Trainers build workout and meal plans, clients follow their progress. The server decides from the login which records each person may open. Express 5, MongoDB, React, TypeScript.
+- Recruitment website: Candidates browse jobs and apply online. Administrators manage jobs, candidates and users, with charts. MongoDB, Express, React, Node.js.
+- Student residence manager: Universities, residences, blocks, rooms and reservations, with JWT sign-in and CAPTCHA against automated accounts. Angular.
+- Inventory and invoicing API: One layered service, documented with OpenAPI. Spring Boot, JPA, MySQL.
+- Contact extraction tool: Reads a folder of PDF and Excel files, cleans up addresses that PDF text breaks apart, and keeps the valid ones. Python.
+
+## Experience
+
+### Freelance software engineer, Remote, Tunisia
+
+Jul 2025 to now
+
+- Delivered 5+ full-stack applications with React, TypeScript, Node.js and MongoDB.
+- Built REST and GraphQL APIs with JWT, OAuth 2.0 and role-based access control.
+- Built dashboards that reduced clients' manual reporting; deployed with Docker and Vercel.
+
+### Software engineer intern, ESG Analytics Platform, Tunis
+
+Jan to Jul 2025
+
+- Architected the reporting platform and led its move to containerized services.
+- Built JWT authentication, rate limiting, API logging and error handling.
+- Improved front-end performance by 30%.
+
+### Software engineering intern, GA4 integration and live metrics, Tunis
+
+Jun to Jul 2024
+
+- Built OAuth 2.0 authentication and Google sign-in.
+- Moved core website reports to Google Analytics 4 and built custom charts, reducing manual analytics effort by 20%.
+
+- Problem: Google replaced its old analytics with GA4, which organizes data differently. Solution: Find each client's properties through the Admin API, then query the Data API property by property.
+- Problem: Reports need access to client accounts long after sign-in. Solution: A refresh token is kept for each connected account.
+- Problem: Syncing the same day twice would double the numbers. Solution: Match on platform, property and day before writing.
+
+### Freelance developer, Horizon Formation
+
+Jun to Jul 2024
+
+- Built a training-centre system: enrolment, scheduling, grades, diplomas, invoicing and salaries.
+- About 120 API routes and 17 data models, with Recharts dashboards for 3 departments.
+
+- Problem: Staff members need different rights. Solution: Permissions such as “add student” or “edit teacher”, granted to each account.
+- Problem: The owner wants to see what staff change. Solution: Every action by a staff account is written to an activity log.
+- Problem: Diplomas and invoices must look the same every time they are printed. Solution: They are produced as PDF files on the server.
+- Problem: An expired session interrupts work. Solution: The session renews itself in the background.
+
+### Python developer, Esprit
+
+Jun to Jul 2023
+
+- Cut manual data collection time by 30% with a Python web scraper.
+- Cleaned the results with pandas and built Power BI dashboards for academic teams.
+
+## Skills
+
+- Front-end: React, TypeScript, Angular, Redux Toolkit, Zustand, React Query, React Hook Form, Zod, Tailwind CSS, Vite. Where: The ESG web app, Horizon Formation and the fitness platform.
+- Back-end: Node.js, Express, FastAPI, REST, GraphQL, Socket.IO, webhooks, scheduled jobs. Where: The ESG API, its AI services and the store connectors.
+- Java: Spring Boot, Spring Cloud Gateway, Eureka, JPA, Mockito. Where: The freelance marketplace and the inventory API.
+- AI: RAG, LLM APIs, Ollama, LangChain, ChromaDB, prompt engineering, scikit-learn, XGBoost. Where: ESG explanations and forecasts, and the resume import.
+- Databases: MongoDB, PostgreSQL, MySQL, Prisma. Where: MongoDB on most projects, PostgreSQL in the Shopify app, MySQL in the Java services.
+- Delivery and quality: Docker, Nginx, GitHub Actions, Jenkins, SonarQube, Jest, Prometheus, Grafana, Azure. Where: Jenkins and SonarQube on the job platform, GitHub Actions and Prometheus on the Shopify app.
+- Security: JWT, OAuth 2.0, Keycloak, role-based access, HMAC verification, AES encryption. Where: Signed requests in the store connectors, Google sign-in on the analytics and job platforms.
+- Also: Python, PHP, SQL, .NET, C. Where: Python in the AI services and data tools, PHP in the WooCommerce and PrestaShop connectors.
+
+## About
+
+I studied electronics and automation before software engineering. Since then I have mostly worked on systems made of parts that have to keep working together: store connectors, AI services, platforms with several kinds of user.
+
+So I plan for the bad day early. What happens when a service is down, when the same message arrives twice, or when a model is slow? You can read those answers on each project's page.
+
+## Education
+
+- Engineering Degree in Software Engineering, Esprit, Ariana, Sep 2022 to Jul 2025
+- Diploma in Electronics, Electrical Engineering and Automation, Faculty of Sciences of Tunis El Manar, Sep 2019 to Jul 2022
+
+## Outside the job
+
+- Presented the AI-powered ESG reporting solution to industry professionals at an event at the Sheraton Tunis.
+- Competed in IEEE Xtreme with three teammates as part of the IEEE Computer Society chapter at Esprit.
+- Follows Formula 1 engineering and technology.
