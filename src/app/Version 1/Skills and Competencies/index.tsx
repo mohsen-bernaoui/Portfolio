@@ -7,14 +7,7 @@ export function SkillsAndCompetencies() {
     <>
       <Skills />
       <Competencies />
-      <div
-        style={{
-          width: "50%",
-          height: "200px",
-          margin: "0 auto",
-          border: "1px solid red", // temporary debug border
-        }}
-      >
+      <div style={{ width: "50%", height: "200px", margin: "0 auto" }}>
         <ElasticLine
           defaultColor="rgb(156, 163, 175)"
           hoverColor="rgb(34, 197, 94)"

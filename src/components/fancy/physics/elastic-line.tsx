@@ -47,7 +47,7 @@ const ElasticLine: React.FC<ElasticLineProps> = ({
 }) => {
   const containerRef = useRef<SVGSVGElement>(null);
   const dimensions = useDimensions(containerRef);
-  const pathRef = useRef<SVGPathElement>(null);
+  const d = useMotionValue("");
   const [hasAnimatedIn, setHasAnimatedIn] = useState(false);
   const [isHovering, setIsHovering] = useState(false);
 
@@ -130,8 +130,7 @@ const ElasticLine: React.FC<ElasticLineProps> = ({
     const controlX = hasAnimatedIn ? x.get() : dimensions.width / 2;
     const controlY = hasAnimatedIn ? y.get() : dimensions.height / 2;
 
-    pathRef.current?.setAttribute(
-      "d",
+    d.set(
       isVertical
         ? `M${dimensions.width / 2} 0Q${controlX} ${controlY} ${
             dimensions.width / 2
@@ -158,10 +157,15 @@ const ElasticLine: React.FC<ElasticLineProps> = ({
       onMouseLeave={() => setIsHovering(false)}
     >
       <defs>
-        {/* Gradient definition */}
+        {/* Gradient definition. User-space units: a resting line has a
+            zero-area bounding box, which would make it invisible. */}
         <motion.linearGradient
           id={gradientId}
-          gradientUnits="objectBoundingBox"
+          gradientUnits="userSpaceOnUse"
+          x1={0}
+          y1={0}
+          x2={isVertical ? 0 : dimensions.width}
+          y2={isVertical ? dimensions.height : 0}
         >
           <motion.stop
             offset="0%"
@@ -187,7 +191,14 @@ const ElasticLine: React.FC<ElasticLineProps> = ({
         </motion.linearGradient>
 
         {/* Glow filter */}
-        <filter id={filterId} x="-50%" y="-50%" width="200%" height="200%">
+        <filter
+          id={filterId}
+          filterUnits="userSpaceOnUse"
+          x={0}
+          y={0}
+          width={dimensions.width}
+          height={dimensions.height}
+        >
           <motion.feGaussianBlur
             stdDeviation={glowIntensity}
             result="coloredBlur"
@@ -201,7 +212,7 @@ const ElasticLine: React.FC<ElasticLineProps> = ({
 
       {/* Glow layer */}
       <motion.path
-        ref={pathRef}
+        d={d}
         stroke={strokeColor}
         strokeWidth={strokeWidthMotion}
         style={{
@@ -216,7 +227,7 @@ const ElasticLine: React.FC<ElasticLineProps> = ({
 
       {/* Main line */}
       <motion.path
-        ref={pathRef}
+        d={d}
         stroke={`url(#${gradientId})`}
         strokeWidth={strokeWidthMotion}
         initial={{ pathLength: 0 }}
@@ -229,7 +240,7 @@ const ElasticLine: React.FC<ElasticLineProps> = ({
 
       {/* Interactive area overlay for better hover detection */}
       <motion.path
-        ref={pathRef}
+        d={d}
         stroke="transparent"
         strokeWidth={Math.max(strokeWidth * 3, 10)}
         style={{ pathLength }}
