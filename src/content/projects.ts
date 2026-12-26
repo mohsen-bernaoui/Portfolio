@@ -321,23 +321,53 @@ export const projectPath = (id: string) => {
 
 export const otherProjects = [
   {
+    title: "Support ticket dashboard",
+    text: "Live ticket queue with SLA clocks and breach alerts over WebSockets. Spring Boot, Angular, PostgreSQL, Redis.",
+    repo: "https://github.com/mohsen-bernaoui/helpdesk-sla-dashboard",
+  },
+  {
+    title: "Meeting room booking",
+    text: "Keycloak sign-in with three roles, and a database constraint that blocks double booking. Spring Boot, Angular Material, PostgreSQL.",
+    repo: "https://github.com/mohsen-bernaoui/facility-booking-platform",
+  },
+  {
+    title: "Course marketplace",
+    text: "Spring Boot services behind a gateway, with payments that cannot charge twice. Angular, PostgreSQL, Keycloak.",
+    repo: "https://github.com/mohsen-bernaoui/learning-marketplace",
+  },
+  {
     title: "Fitness coaching platform",
     text: "Trainers build workout and meal plans, clients follow their progress. The server decides from the login which records each person may open. Express 5, MongoDB, React, TypeScript.",
+    repo: "https://github.com/mohsen-bernaoui/fitness-coaching-platform",
+  },
+  {
+    title: "Job outreach tracker",
+    text: "Sends job application emails with a daily limit and an opt-out link, and tracks the answers. React, Express, MongoDB.",
+    repo: "https://github.com/mohsen-bernaoui/job-outreach-tracker",
+  },
+  {
+    title: "LinkedIn outreach planner",
+    text: "Turns your own LinkedIn data export into a daily plan. It never logs in or sends for you. React, FastAPI, PostgreSQL.",
+    repo: "https://github.com/mohsen-bernaoui/linkedin-outreach-planner",
   },
   {
     title: "Recruitment website",
     text: "Candidates browse jobs and apply online. Administrators manage jobs, candidates and users, with charts. MongoDB, Express, React, Node.js.",
+    repo: "https://github.com/mohsen-bernaoui/TuniTech",
   },
   {
     title: "Student residence manager",
-    text: "Universities, residences, blocks, rooms and reservations, with JWT sign-in and CAPTCHA against automated accounts. Angular.",
+    text: "Residences, rooms and reservations, with roles enforced by the server and capacity rules that hold under concurrent requests. Spring Boot, Angular, MySQL.",
+    repo: "https://github.com/mohsen-bernaoui/student-residence-manager",
   },
   {
     title: "Inventory and invoicing API",
-    text: "One layered service, documented with OpenAPI. Spring Boot, JPA, MySQL.",
+    text: "Stock, products, suppliers and invoices in one layered service, with tests and Docker Compose. Spring Boot, JPA, MySQL.",
+    repo: "https://github.com/mohsen-bernaoui/inventory-invoicing-api",
   },
   {
     title: "Contact extraction tool",
-    text: "Reads a folder of PDF and Excel files, cleans up addresses that PDF text breaks apart, and keeps the valid ones. Python.",
+    text: "Reads PDF, Excel, CSV, JSON and text files, repairs addresses that PDF text breaks apart, and writes one clean list. Python.",
+    repo: "https://github.com/mohsen-bernaoui/contact-extraction-tool",
   },
 ]

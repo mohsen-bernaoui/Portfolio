@@ -71,7 +71,7 @@ const llmsFull = () =>
       ),
     ),
     "### More projects",
-    bullets(otherProjects.map(({ title, text }) => `${title}: ${text}`)),
+    bullets(otherProjects.map(({ title, text, repo }) => `${title}: ${text} Code: ${repo}`)),
     "## Experience",
     ...experience.map(({ role, organisation, dates, points, solved }) =>
       blocks(`### ${role}, ${organisation}`, dates, bullets(points), solvedList(solved)),
