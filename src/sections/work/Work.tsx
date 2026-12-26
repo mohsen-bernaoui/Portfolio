@@ -11,9 +11,13 @@ export function Work() {
       <div className="border-t pt-10">
         <h3 className="display text-xl">More projects</h3>
         <ul className="mt-6 grid gap-x-12 gap-y-5 md:grid-cols-2">
-          {otherProjects.map(({ title, text }) => (
+          {otherProjects.map(({ title, text, repo }) => (
             <li key={title}>
-              <p className="font-semibold">{title}</p>
+              <p className="font-semibold">
+                <a className="underline underline-offset-4" href={repo}>
+                  {title}
+                </a>
+              </p>
               <p className="max-w-[58ch] text-muted-foreground">{text}</p>
             </li>
           ))}
