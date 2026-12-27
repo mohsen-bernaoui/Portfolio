@@ -3,6 +3,10 @@
 A portfolio with a home page and a page per project, built with React, TypeScript, Vite and Tailwind CSS. React renders the page to
 HTML at build time, so visitors get the content without waiting for JavaScript.
 
+**Live: https://mohsenportfolio.vercel.app**
+
+![The home page](docs/home.png)
+
 ```sh
 npm install
 npm run dev      # local server
