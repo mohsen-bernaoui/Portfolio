@@ -23,6 +23,8 @@ export type Project = {
   stack: string[]
   /** How data moves through the system, top to bottom. Items in one stage sit side by side. */
   flow: string[][]
+  /** The public repository, when there is one. */
+  repo?: string
 }
 
 export const projects: Project[] = [
@@ -32,6 +34,7 @@ export const projects: Project[] = [
     description:
       "How I built an ESG reporting platform with React, Node.js and FastAPI: about 200 API endpoints, four kinds of user, document checks and PDF reports.",
     resume: "full-stack",
+    repo: "https://github.com/mohsen-bernaoui/deep-cortex-esg",
     details: [
       {
         heading: "Four kinds of user",
@@ -90,6 +93,7 @@ export const projects: Project[] = [
     description:
       "How I added AI explanations and forecasts to an ESG platform without an outside AI provider: RAG with ChromaDB, small open models on Ollama, nightly jobs.",
     resume: "ai",
+    repo: "https://github.com/mohsen-bernaoui/deep-cortex-esg",
     details: [
       {
         heading: "From document to explanation",
@@ -203,11 +207,182 @@ export const projects: Project[] = [
     flow: [["Shopify", "WooCommerce", "PrestaShop"], ["Verify, de-duplicate, retry"], ["Marketing API"]],
   },
   {
+    id: "fraud",
+    slug: "fraud-detection",
+    description:
+      "A card payment fraud platform: a Rust scoring engine over gRPC, Go services, an Angular analyst console, RabbitMQ and Kubernetes.",
+    resume: "backend",
+    repo: "https://github.com/mohsen-bernaoui/fraud-detection-platform",
+    details: [
+      {
+        heading: "What an analyst can do",
+        points: [
+          "Watch payments live, each with its score and the rules that tripped.",
+          "Work a review queue, riskiest first, with what else the card or device did.",
+          "Preview a rule change against stored payments before saving it.",
+        ],
+      },
+      {
+        heading: "The second opinion",
+        points: [
+          "A small model is trained in Python and applied in Rust, and a test checks that both give the same estimate.",
+          "On 3,000 held-out invented payments, flagging as many as the rules do, it found 56 of 88 frauds against the rules' 47.",
+          "It changes no decision. The data is simulated, so this shows the pipeline and says nothing about real fraud.",
+        ],
+      },
+    ],
+    title: "Real-time fraud detection",
+    context: "Personal project",
+    summary: "A shop sends a card payment and gets approve, hold or decline back, with the reasons. Held payments go to an analyst.",
+    facts: [
+      "A Rust engine scores each payment over gRPC. Go services take payments and run the review queue.",
+      "An Angular console with a live view, the queue and a preview of rule changes.",
+      "Traced across services, deployable on Kubernetes, and tested end to end in CI.",
+    ],
+    solved: [
+      {
+        problem: "A shop that gets no answer sends the same payment again.",
+        solution: "Each request carries a key. A retry gets the first answer back, and the same key with a different payment is refused.",
+      },
+      {
+        problem: "The scoring engine can be down or slow.",
+        solution: "The payment is held for review. It is never approved because nobody checked it.",
+      },
+      {
+        problem: "The message broker can be down.",
+        solution: "Each event is saved in the same transaction as its decision, and published when the broker returns.",
+      },
+      {
+        problem: "A burst of payments can hit one card at once.",
+        solution: "Each payment is written before the card's history is counted, so the burst cannot slip through an empty window.",
+      },
+      {
+        problem: "Two analysts can decide the same case.",
+        solution: "The second is told that someone else resolved it.",
+      },
+    ],
+    stack: ["Rust", "Go", "gRPC", "Angular", "Python", "RabbitMQ", "YugabyteDB", "Traefik", "Kubernetes", "Docker"],
+    flow: [["Shop"], ["Go payment service, scored by the Rust engine over gRPC"], ["RabbitMQ"], ["Go review service"], ["Angular console"]],
+  },
+  {
+    id: "gatepass",
+    slug: "offline-event-tickets",
+    description:
+      "Event tickets that open and get checked with no signal: a Flutter app, a Laravel and MySQL API and signed QR codes.",
+    resume: "mobile",
+    repo: "https://github.com/mohsen-bernaoui/gatepass-tickets",
+    details: [
+      {
+        heading: "Three kinds of user",
+        points: [
+          "Attendees reserve a place, keep the ticket on the phone, or join the waiting list.",
+          "Door staff open an event once while online, then scan with the camera.",
+          "Organisers create events, watch who is inside and see tickets used twice.",
+        ],
+      },
+      {
+        heading: "The turnout forecast",
+        points: [
+          "A logistic regression estimates how likely each holder is to come.",
+          "On 100 later events it had not seen, its headcount was off by 6.7 people on average, against 9.7 for one show rate for everyone.",
+          "It is trained on generated data, so it shows the method and says nothing about real audiences.",
+        ],
+      },
+    ],
+    title: "GatePass: offline event tickets",
+    context: "Personal project",
+    summary: "An Android app for attendees, door staff and organisers. A queue at a door is where mobile data fails, so checking a ticket needs none.",
+    facts: [
+      "A Flutter app on a Laravel and MySQL API, with a release you can install.",
+      "Tickets are signed with Ed25519, and door phones hold only the public key.",
+      "A waiting list that fills cancelled places in order.",
+    ],
+    solved: [
+      {
+        problem: "The door has no signal.",
+        solution: "Every ticket is signed, so a staff phone tells a real one from a fake without asking the server.",
+      },
+      {
+        problem: "A lost staff phone must not be able to print tickets.",
+        solution: "It holds the public key, which can check a ticket and cannot make one.",
+      },
+      {
+        problem: "A venue's Wi-Fi sign-in page can answer in the server's place.",
+        solution: "The saved guest list opens the door, and each scan stays on the phone until the server has recorded it.",
+      },
+      {
+        problem: "Many people can reserve the last places at once.",
+        solution: "Each change locks the event first. A test starts twenty processes against five places and expects exactly five tickets.",
+      },
+      {
+        problem: "Two doors that are both offline cannot know about each other.",
+        solution: "The server flags the second use when the phones upload, and the organiser sees who and when.",
+      },
+    ],
+    stack: ["Flutter", "Dart", "Laravel", "PHP", "MySQL", "Ed25519", "scikit-learn", "Docker"],
+    flow: [["Signed QR ticket"], ["Door phone checks it offline"], ["Laravel API, when signal returns"], ["MySQL"]],
+  },
+  {
+    id: "sitecheck",
+    slug: "offline-site-inspections",
+    description:
+      "Offline-first site inspections for Android: React Native, NestJS and PostgreSQL, with field-by-field conflict review and search by meaning.",
+    resume: "mobile",
+    repo: "https://github.com/mohsen-bernaoui/sitecheck-inspections",
+    details: [
+      {
+        heading: "On site",
+        points: [
+          "Start an inspection from a checklist, mark defects, add notes, severity and photos, all offline.",
+          "A bar at the top always says what is still only on the phone.",
+          "Share the inspection as a PDF, which says so if anything had not been sent.",
+        ],
+      },
+      {
+        heading: "Past defects",
+        points: [
+          "A small language model turns each defect into a vector, stored in PostgreSQL with pgvector.",
+          "On 18 descriptions worded differently from the defect they refer to, it ranked the right one first 16 times; matching shared words managed 4.",
+          "That test set is small and invented.",
+        ],
+      },
+    ],
+    title: "SiteCheck: offline site inspections",
+    context: "Personal project",
+    summary: "Safety inspections happen in basements and plant rooms with no signal. Every tap is saved on the phone first and sent later.",
+    facts: [
+      "A React Native app on a NestJS and PostgreSQL API, with a release you can install.",
+      "When two people changed the same field, it asks which to keep.",
+      "Each organisation sees only its own records.",
+    ],
+    solved: [
+      {
+        problem: "Two people can edit the same note while both are offline.",
+        solution: "The server compares what the phone saw, what it has now and what the phone wants. It never picks a winner.",
+      },
+      {
+        problem: "A change can be saved while the answer is lost on the way back.",
+        solution: "The phone sends exactly the same change again, so the server recognises it.",
+      },
+      {
+        problem: "One bad record must not block everything behind it.",
+        solution: "The server answers each change on its own: saved, conflicting or refused with a reason.",
+      },
+      {
+        problem: "A phone could be told about change 12 while change 11 is still being saved.",
+        solution: "Numbers come from one sequence, and writes take turns behind a database lock.",
+      },
+    ],
+    stack: ["React Native", "Expo", "TypeScript", "NestJS", "PostgreSQL", "pgvector", "SQLite", "Docker"],
+    flow: [["Database on the phone"], ["Sync, field by field"], ["NestJS API"], ["PostgreSQL with pgvector"]],
+  },
+  {
     id: "jobs",
     slug: "job-platform",
     description:
       "A MERN job platform built by a team: resume import with a language model, job-market data, real-time messaging, and Jenkins and SonarQube pipelines.",
     resume: "full-stack",
+    repo: "https://github.com/mohsen-bernaoui/Hestia",
     details: [
       {
         heading: "Resume import, my part",
@@ -267,6 +442,7 @@ export const projects: Project[] = [
     description:
       "A freelance marketplace in Java microservices: Spring Boot services behind Spring Cloud Gateway, Eureka discovery, Keycloak sign-in and Stripe payments.",
     resume: "java",
+    repo: "https://github.com/mohsen-bernaoui/freelance-marketplace",
     details: [
       {
         heading: "The services",
@@ -321,14 +497,39 @@ export const projectPath = (id: string) => {
 
 export const otherProjects = [
   {
+    title: "Parcel tracking",
+    text: "Signed carrier webhooks into Kafka, a Quarkus GraphQL API, a .NET notification service and a React dashboard that estimates the arrival day. PostgreSQL, SQL Server, Kubernetes.",
+    repo: "https://github.com/mohsen-bernaoui/parcel-tracking-platform",
+  },
+  {
+    title: "DonorPulse",
+    text: "Blood donor alerts near a hospital: a React Native app on a Kotlin Ktor API with PostGIS, and a model that picks who to ask first.",
+    repo: "https://github.com/mohsen-bernaoui/donorpulse",
+  },
+  {
+    title: "SplitSnap",
+    text: "Splits a receipt to the cent. A Flutter app that reads it on the phone with ML Kit, with no server and no internet permission.",
+    repo: "https://github.com/mohsen-bernaoui/splitsnap",
+  },
+  {
     title: "Support ticket dashboard",
-    text: "Live ticket queue with SLA clocks and breach alerts over WebSockets. Spring Boot, Angular, PostgreSQL, Redis.",
+    text: "Live ticket queue with SLA clocks and breach alerts over WebSockets, and a suggested category and priority for new tickets. Spring Boot, Angular, PostgreSQL, Redis.",
     repo: "https://github.com/mohsen-bernaoui/helpdesk-sla-dashboard",
   },
   {
     title: "Meeting room booking",
-    text: "Keycloak sign-in with three roles, and a database constraint that blocks double booking. Spring Boot, Angular Material, PostgreSQL.",
+    text: "Keycloak sign-in with three roles, a database constraint that blocks double booking, and a reminder for people who often forget. Spring Boot, Angular Material, PostgreSQL.",
     repo: "https://github.com/mohsen-bernaoui/facility-booking-platform",
+  },
+  {
+    title: "Inventory and invoicing API",
+    text: "Stock, products and invoices, with a demand forecast that says what to order. Spring Boot 4, JPA, MySQL.",
+    repo: "https://github.com/mohsen-bernaoui/inventory-invoicing-api",
+  },
+  {
+    title: "Job application mailer",
+    text: "Sends applications from your own Gmail, one approved message at a time, and reads the replies. FastAPI, SQLite or PostgreSQL.",
+    repo: "https://github.com/mohsen-bernaoui/startup-mailer",
   },
   {
     title: "Course marketplace",
@@ -341,8 +542,23 @@ export const otherProjects = [
     repo: "https://github.com/mohsen-bernaoui/fitness-coaching-platform",
   },
   {
+    title: "Contact extraction tool",
+    text: "Turns PDF, Excel, CSV, JSON and text files into one clean contact list. Angular 22, FastAPI, DuckDB.",
+    repo: "https://github.com/mohsen-bernaoui/contact-extraction-tool",
+  },
+  {
+    title: "H-1B salary explorer",
+    text: "What US employers declare they pay, searchable. Django, CockroachDB, Docker.",
+    repo: "https://github.com/mohsen-bernaoui/Web-Scrapper",
+  },
+  {
+    title: "Salary tracker",
+    text: "Imports saved job-search pages and follows pay over time. Django, TimescaleDB.",
+    repo: "https://github.com/mohsen-bernaoui/LinkedIn_Scraper",
+  },
+  {
     title: "Job outreach tracker",
-    text: "Sends job application emails with a daily limit and an opt-out link, and tracks the answers. React, Express, MongoDB.",
+    text: "Sends job application emails with a daily limit and an opt-out link, and tracks the answers. React, Express, PostgreSQL.",
     repo: "https://github.com/mohsen-bernaoui/job-outreach-tracker",
   },
   {
@@ -357,17 +573,7 @@ export const otherProjects = [
   },
   {
     title: "Student residence manager",
-    text: "Residences, rooms and reservations, with roles enforced by the server and capacity rules that hold under concurrent requests. Spring Boot, Angular, MySQL.",
+    text: "Residences, rooms and reservations, with roles enforced by the server and capacity rules that hold under concurrent requests. Spring Boot, Angular, Oracle.",
     repo: "https://github.com/mohsen-bernaoui/student-residence-manager",
-  },
-  {
-    title: "Inventory and invoicing API",
-    text: "Stock, products, suppliers and invoices in one layered service, with tests and Docker Compose. Spring Boot, JPA, MySQL.",
-    repo: "https://github.com/mohsen-bernaoui/inventory-invoicing-api",
-  },
-  {
-    title: "Contact extraction tool",
-    text: "Reads PDF, Excel, CSV, JSON and text files, repairs addresses that PDF text breaks apart, and writes one clean list. Python.",
-    repo: "https://github.com/mohsen-bernaoui/contact-extraction-tool",
   },
 ]

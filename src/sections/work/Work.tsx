@@ -14,7 +14,7 @@ export function Work() {
           {otherProjects.map(({ title, text, repo }) => (
             <li key={title}>
               <p className="font-semibold">
-                <a className="underline underline-offset-4" href={repo}>
+                <a className="inline-block py-0.5 underline underline-offset-4" href={repo}>
                   {title}
                 </a>
               </p>

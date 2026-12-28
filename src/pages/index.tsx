@@ -27,7 +27,7 @@ const home: Page = {
   path: "/",
   title: `${profile.name}, full-stack developer in Tunis`,
   description:
-    "Full-stack developer in Tunis working with React, Node.js, Java and self-hosted AI. Five projects explained: the problems, the solutions and how the parts connect.",
+    `Full-stack developer in Tunis working with React, Node.js, Java, mobile and self-hosted AI. ${projects.length} projects explained: problems, solutions and how the parts connect.`,
   content: <HomePage />,
   schema: (siteUrl) => ({
     "@type": "ProfilePage",

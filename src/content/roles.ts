@@ -19,6 +19,18 @@ export const roles = [
     resume: "java",
   },
   {
+    role: "Backend developer",
+    proof: "A fraud platform in Rust and Go that holds a payment rather than approve one nobody checked.",
+    work: { project: "fraud", label: "Fraud detection" },
+    resume: "backend",
+  },
+  {
+    role: "Mobile developer",
+    proof: "Android apps in Flutter and React Native that keep working with no signal, with releases you can install.",
+    work: { project: "gatepass", label: "GatePass" },
+    resume: "mobile",
+  },
+  {
     role: "Integration developer",
     proof: "Shopify, WooCommerce and PrestaShop connected to one API, built for the day that API is down.",
     work: { project: "commerce", label: "E-commerce suite" },

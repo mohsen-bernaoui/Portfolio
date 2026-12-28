@@ -3,7 +3,7 @@ import { FlowDiagram } from "./FlowDiagram"
 
 /** A project on the home page: enough to judge it, with the full story on its own page. */
 export function ProjectEntry({ project }: { project: Project }) {
-  const { id, title, context, dates, summary, facts, solved, stack, flow } = project
+  const { id, title, context, dates, summary, facts, solved, stack, flow, repo } = project
 
   return (
     <article
@@ -25,10 +25,15 @@ export function ProjectEntry({ project }: { project: Project }) {
           <span className="sr-only">Built with: </span>
           {stack.join(" · ")}
         </p>
-        <p className="mt-5">
+        <p className="mt-5 flex flex-wrap gap-x-8">
           <a href={projectPath(id)} className="link inline-block py-1.5 text-lg font-semibold">
             {solved.length} problems and how I solved them<span className="sr-only"> in {title}</span>
           </a>
+          {repo && (
+            <a href={repo} className="link inline-block py-1.5 text-lg font-semibold">
+              Code on GitHub<span className="sr-only"> for {title}</span>
+            </a>
+          )}
         </p>
       </div>
       <FlowDiagram title={title} flow={flow} />

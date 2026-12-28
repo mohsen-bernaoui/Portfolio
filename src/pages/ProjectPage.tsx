@@ -8,7 +8,7 @@ import { Layout } from "./Layout"
 const heading = "display text-2xl md:text-3xl"
 
 export function ProjectPage({ project }: { project: Project }) {
-  const { title, context, dates, summary, facts, details, solved, stack, flow, resume } = project
+  const { title, context, dates, summary, facts, details, solved, stack, flow, resume, repo } = project
   const next = projects[(projects.indexOf(project) + 1) % projects.length]
 
   return (
@@ -35,6 +35,11 @@ export function ProjectPage({ project }: { project: Project }) {
                   Matching resume (PDF)
                 </a>
               </Button>
+              {repo && (
+                <Button asChild size="lg" variant="onFieldOutline">
+                  <a href={repo}>Code on GitHub</a>
+                </Button>
+              )}
             </div>
           </div>
         </header>

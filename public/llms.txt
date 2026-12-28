@@ -2,7 +2,7 @@
 
 > Full-stack developer in Tunis. Works with React, TypeScript, Node.js, Java with Spring Boot, and self-hosted AI.
 
-In Mohsen Bernaoui's words: "I build web platforms end to end with React, Node.js and Java. Recent work: an ESG reporting platform with about 200 API endpoints, connectors for three online store systems, and AI that runs on self-hosted models."
+In Mohsen Bernaoui's words: "I build web and mobile products end to end with React, Node.js and Java. Recent work: an ESG reporting platform with about 200 API endpoints, AI on self-hosted models, and Android apps that work with no signal."
 
 - Location: Tunis, Tunisia
 - Languages: Arabic (native), French (native), English (fluent)
@@ -18,6 +18,9 @@ In Mohsen Bernaoui's words: "I build web platforms end to end with React, Node.j
 - [ESG reporting platform](/projects/esg-reporting-platform/): Companies register, get their legal documents verified, then follow their environmental, social and governance figures and export the reports.
 - [Self-hosted AI for ESG data](/projects/self-hosted-ai/): Forecasts sustainability figures and explains them in French, using small open models on the platform's own servers.
 - [E-commerce integration suite](/projects/ecommerce-integrations/): Three store connectors that stream orders, customers, products and coupons to one central marketing API.
+- [Real-time fraud detection](/projects/fraud-detection/): A shop sends a card payment and gets approve, hold or decline back, with the reasons. Held payments go to an analyst.
+- [GatePass: offline event tickets](/projects/offline-event-tickets/): An Android app for attendees, door staff and organisers. A queue at a door is where mobile data fails, so checking a ticket needs none.
+- [SiteCheck: offline site inspections](/projects/offline-site-inspections/): Safety inspections happen in basements and plant rooms with no signal. Every tap is saved on the phone first and sent later.
 - [Professional opportunities platform](/projects/job-platform/): A job platform with real-time notifications and messaging, application tracking and AI help with resumes.
 - [Freelance marketplace](/projects/java-microservices-marketplace/): A marketplace split into services for categories, offers, orders and reviews, with central sign-in.
 
@@ -25,6 +28,8 @@ In Mohsen Bernaoui's words: "I build web platforms end to end with React, Node.j
 
 - [Full-stack resume](/resumes/Mohsen_Bernaoui_FullStack_Resume_2026.pdf): PDF
 - [Java and Spring Boot resume](/resumes/Mohsen_Bernaoui_SpringBoot_Angular_Resume_2026.pdf): PDF
+- [Backend (Java, Go, Rust) resume](/resumes/Mohsen_Bernaoui_Backend_Resume_2026.pdf): PDF
+- [Mobile (Flutter, React Native) resume](/resumes/Mohsen_Bernaoui_Mobile_Resume_2026.pdf): PDF
 - [AI engineer resume](/resumes/Mohsen_Bernaoui_AI_Engineer_Resume_2026.pdf): PDF
 
 ## Optional

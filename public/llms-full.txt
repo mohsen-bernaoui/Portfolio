@@ -2,7 +2,7 @@
 
 > Full-stack developer in Tunis. Works with React, TypeScript, Node.js, Java with Spring Boot, and self-hosted AI.
 
-I build web platforms end to end with React, Node.js and Java. Recent work: an ESG reporting platform with about 200 API endpoints, connectors for three online store systems, and AI that runs on self-hosted models.
+I build web and mobile products end to end with React, Node.js and Java. Recent work: an ESG reporting platform with about 200 API endpoints, AI on self-hosted models, and Android apps that work with no signal.
 
 - Location: Tunis, Tunisia
 - Languages: Arabic (native), French (native), English (fluent)
@@ -15,6 +15,8 @@ I build web platforms end to end with React, Node.js and Java. Recent work: an E
 - Full-stack developer: One ESG platform from the database to the PDF report: about 200 API endpoints and a React app for four kinds of user.
 - AI engineer: Explanations and forecasts from open models on the platform's own servers, with no outside AI provider.
 - Java developer: A marketplace split into Spring Boot services, with one gateway, service discovery and a separate payment service.
+- Backend developer: A fraud platform in Rust and Go that holds a payment rather than approve one nobody checked.
+- Mobile developer: Android apps in Flutter and React Native that keep working with no signal, with releases you can install.
 - Integration developer: Shopify, WooCommerce and PrestaShop connected to one API, built for the day that API is down.
 
 ## Projects
@@ -118,6 +120,101 @@ How it connects: Shopify and WooCommerce and PrestaShop -> Verify, de-duplicate,
 
 Built with: TypeScript, React Router, Shopify Polaris, Prisma, PostgreSQL, PHP, Docker, GitHub Actions
 
+### Real-time fraud detection
+
+Personal project
+
+A shop sends a card payment and gets approve, hold or decline back, with the reasons. Held payments go to an analyst.
+
+- A Rust engine scores each payment over gRPC. Go services take payments and run the review queue.
+- An Angular console with a live view, the queue and a preview of rule changes.
+- Traced across services, deployable on Kubernetes, and tested end to end in CI.
+
+- Problem: A shop that gets no answer sends the same payment again. Solution: Each request carries a key. A retry gets the first answer back, and the same key with a different payment is refused.
+- Problem: The scoring engine can be down or slow. Solution: The payment is held for review. It is never approved because nobody checked it.
+- Problem: The message broker can be down. Solution: Each event is saved in the same transaction as its decision, and published when the broker returns.
+- Problem: A burst of payments can hit one card at once. Solution: Each payment is written before the card's history is counted, so the burst cannot slip through an empty window.
+- Problem: Two analysts can decide the same case. Solution: The second is told that someone else resolved it.
+
+What an analyst can do:
+
+- Watch payments live, each with its score and the rules that tripped.
+- Work a review queue, riskiest first, with what else the card or device did.
+- Preview a rule change against stored payments before saving it.
+
+The second opinion:
+
+- A small model is trained in Python and applied in Rust, and a test checks that both give the same estimate.
+- On 3,000 held-out invented payments, flagging as many as the rules do, it found 56 of 88 frauds against the rules' 47.
+- It changes no decision. The data is simulated, so this shows the pipeline and says nothing about real fraud.
+
+How it connects: Shop -> Go payment service, scored by the Rust engine over gRPC -> RabbitMQ -> Go review service -> Angular console
+
+Built with: Rust, Go, gRPC, Angular, Python, RabbitMQ, YugabyteDB, Traefik, Kubernetes, Docker
+
+### GatePass: offline event tickets
+
+Personal project
+
+An Android app for attendees, door staff and organisers. A queue at a door is where mobile data fails, so checking a ticket needs none.
+
+- A Flutter app on a Laravel and MySQL API, with a release you can install.
+- Tickets are signed with Ed25519, and door phones hold only the public key.
+- A waiting list that fills cancelled places in order.
+
+- Problem: The door has no signal. Solution: Every ticket is signed, so a staff phone tells a real one from a fake without asking the server.
+- Problem: A lost staff phone must not be able to print tickets. Solution: It holds the public key, which can check a ticket and cannot make one.
+- Problem: A venue's Wi-Fi sign-in page can answer in the server's place. Solution: The saved guest list opens the door, and each scan stays on the phone until the server has recorded it.
+- Problem: Many people can reserve the last places at once. Solution: Each change locks the event first. A test starts twenty processes against five places and expects exactly five tickets.
+- Problem: Two doors that are both offline cannot know about each other. Solution: The server flags the second use when the phones upload, and the organiser sees who and when.
+
+Three kinds of user:
+
+- Attendees reserve a place, keep the ticket on the phone, or join the waiting list.
+- Door staff open an event once while online, then scan with the camera.
+- Organisers create events, watch who is inside and see tickets used twice.
+
+The turnout forecast:
+
+- A logistic regression estimates how likely each holder is to come.
+- On 100 later events it had not seen, its headcount was off by 6.7 people on average, against 9.7 for one show rate for everyone.
+- It is trained on generated data, so it shows the method and says nothing about real audiences.
+
+How it connects: Signed QR ticket -> Door phone checks it offline -> Laravel API, when signal returns -> MySQL
+
+Built with: Flutter, Dart, Laravel, PHP, MySQL, Ed25519, scikit-learn, Docker
+
+### SiteCheck: offline site inspections
+
+Personal project
+
+Safety inspections happen in basements and plant rooms with no signal. Every tap is saved on the phone first and sent later.
+
+- A React Native app on a NestJS and PostgreSQL API, with a release you can install.
+- When two people changed the same field, it asks which to keep.
+- Each organisation sees only its own records.
+
+- Problem: Two people can edit the same note while both are offline. Solution: The server compares what the phone saw, what it has now and what the phone wants. It never picks a winner.
+- Problem: A change can be saved while the answer is lost on the way back. Solution: The phone sends exactly the same change again, so the server recognises it.
+- Problem: One bad record must not block everything behind it. Solution: The server answers each change on its own: saved, conflicting or refused with a reason.
+- Problem: A phone could be told about change 12 while change 11 is still being saved. Solution: Numbers come from one sequence, and writes take turns behind a database lock.
+
+On site:
+
+- Start an inspection from a checklist, mark defects, add notes, severity and photos, all offline.
+- A bar at the top always says what is still only on the phone.
+- Share the inspection as a PDF, which says so if anything had not been sent.
+
+Past defects:
+
+- A small language model turns each defect into a vector, stored in PostgreSQL with pgvector.
+- On 18 descriptions worded differently from the defect they refer to, it ranked the right one first 16 times; matching shared words managed 4.
+- That test set is small and invented.
+
+How it connects: Database on the phone -> Sync, field by field -> NestJS API -> PostgreSQL with pgvector
+
+Built with: React Native, Expo, TypeScript, NestJS, PostgreSQL, pgvector, SQLite, Docker
+
 ### Professional opportunities platform
 
 Team engineering project, Jan to May 2024
@@ -186,11 +283,22 @@ Built with: Java, Spring Boot, Spring Cloud, Angular, Node.js, Keycloak, MySQL, 
 
 ### More projects
 
-- Fitness coaching platform: Trainers build workout and meal plans, clients follow their progress. The server decides from the login which records each person may open. Express 5, MongoDB, React, TypeScript.
-- Recruitment website: Candidates browse jobs and apply online. Administrators manage jobs, candidates and users, with charts. MongoDB, Express, React, Node.js.
-- Student residence manager: Universities, residences, blocks, rooms and reservations, with JWT sign-in and CAPTCHA against automated accounts. Angular.
-- Inventory and invoicing API: One layered service, documented with OpenAPI. Spring Boot, JPA, MySQL.
-- Contact extraction tool: Reads a folder of PDF and Excel files, cleans up addresses that PDF text breaks apart, and keeps the valid ones. Python.
+- Parcel tracking: Signed carrier webhooks into Kafka, a Quarkus GraphQL API, a .NET notification service and a React dashboard that estimates the arrival day. PostgreSQL, SQL Server, Kubernetes. Code: https://github.com/mohsen-bernaoui/parcel-tracking-platform
+- DonorPulse: Blood donor alerts near a hospital: a React Native app on a Kotlin Ktor API with PostGIS, and a model that picks who to ask first. Code: https://github.com/mohsen-bernaoui/donorpulse
+- SplitSnap: Splits a receipt to the cent. A Flutter app that reads it on the phone with ML Kit, with no server and no internet permission. Code: https://github.com/mohsen-bernaoui/splitsnap
+- Support ticket dashboard: Live ticket queue with SLA clocks and breach alerts over WebSockets, and a suggested category and priority for new tickets. Spring Boot, Angular, PostgreSQL, Redis. Code: https://github.com/mohsen-bernaoui/helpdesk-sla-dashboard
+- Meeting room booking: Keycloak sign-in with three roles, a database constraint that blocks double booking, and a reminder for people who often forget. Spring Boot, Angular Material, PostgreSQL. Code: https://github.com/mohsen-bernaoui/facility-booking-platform
+- Inventory and invoicing API: Stock, products and invoices, with a demand forecast that says what to order. Spring Boot 4, JPA, MySQL. Code: https://github.com/mohsen-bernaoui/inventory-invoicing-api
+- Job application mailer: Sends applications from your own Gmail, one approved message at a time, and reads the replies. FastAPI, SQLite or PostgreSQL. Code: https://github.com/mohsen-bernaoui/startup-mailer
+- Course marketplace: Spring Boot services behind a gateway, with payments that cannot charge twice. Angular, PostgreSQL, Keycloak. Code: https://github.com/mohsen-bernaoui/learning-marketplace
+- Fitness coaching platform: Trainers build workout and meal plans, clients follow their progress. The server decides from the login which records each person may open. Express 5, MongoDB, React, TypeScript. Code: https://github.com/mohsen-bernaoui/fitness-coaching-platform
+- Contact extraction tool: Turns PDF, Excel, CSV, JSON and text files into one clean contact list. Angular 22, FastAPI, DuckDB. Code: https://github.com/mohsen-bernaoui/contact-extraction-tool
+- H-1B salary explorer: What US employers declare they pay, searchable. Django, CockroachDB, Docker. Code: https://github.com/mohsen-bernaoui/Web-Scrapper
+- Salary tracker: Imports saved job-search pages and follows pay over time. Django, TimescaleDB. Code: https://github.com/mohsen-bernaoui/LinkedIn_Scraper
+- Job outreach tracker: Sends job application emails with a daily limit and an opt-out link, and tracks the answers. React, Express, PostgreSQL. Code: https://github.com/mohsen-bernaoui/job-outreach-tracker
+- LinkedIn outreach planner: Turns your own LinkedIn data export into a daily plan. It never logs in or sends for you. React, FastAPI, PostgreSQL. Code: https://github.com/mohsen-bernaoui/linkedin-outreach-planner
+- Recruitment website: Candidates browse jobs and apply online. Administrators manage jobs, candidates and users, with charts. MongoDB, Express, React, Node.js. Code: https://github.com/mohsen-bernaoui/TuniTech
+- Student residence manager: Residences, rooms and reservations, with roles enforced by the server and capacity rules that hold under concurrent requests. Spring Boot, Angular, Oracle. Code: https://github.com/mohsen-bernaoui/student-residence-manager
 
 ## Experience
 
@@ -243,13 +351,15 @@ Jun to Jul 2023
 ## Skills
 
 - Front-end: React, TypeScript, Angular, Redux Toolkit, Zustand, React Query, React Hook Form, Zod, Tailwind CSS, Vite. Where: The ESG web app, Horizon Formation and the fitness platform.
-- Back-end: Node.js, Express, FastAPI, REST, GraphQL, Socket.IO, webhooks, scheduled jobs. Where: The ESG API, its AI services and the store connectors.
-- Java: Spring Boot, Spring Cloud Gateway, Eureka, JPA, Mockito. Where: The freelance marketplace and the inventory API.
-- AI: RAG, LLM APIs, Ollama, LangChain, ChromaDB, prompt engineering, scikit-learn, XGBoost. Where: ESG explanations and forecasts, and the resume import.
-- Databases: MongoDB, PostgreSQL, MySQL, Prisma. Where: MongoDB on most projects, PostgreSQL in the Shopify app, MySQL in the Java services.
-- Delivery and quality: Docker, Nginx, GitHub Actions, Jenkins, SonarQube, Jest, Prometheus, Grafana, Azure. Where: Jenkins and SonarQube on the job platform, GitHub Actions and Prometheus on the Shopify app.
+- Mobile: Flutter, Dart, React Native, Expo, offline-first sync, SQLite, ML Kit. Where: Personal Android apps: GatePass, SplitSnap, SiteCheck and DonorPulse.
+- Back-end: Node.js, Express, NestJS, FastAPI, Django, Laravel, REST, GraphQL, Socket.IO, webhooks, scheduled jobs. Where: The ESG API, its AI services and the store connectors; NestJS, Django and Laravel in personal projects.
+- Java and Kotlin: Spring Boot, Spring Cloud Gateway, Eureka, Quarkus, JPA, Ktor, Mockito. Where: The freelance marketplace, booking and inventory; Quarkus in parcel tracking, Ktor in DonorPulse.
+- Go, Rust and messaging: Go, Rust, gRPC, .NET, Kafka, RabbitMQ. Where: Personal projects: fraud detection and parcel tracking.
+- AI: RAG, LLM APIs, Ollama, LangChain, ChromaDB, embeddings, scikit-learn, XGBoost, prompt engineering. Where: ESG explanations and forecasts, the resume import, and small models in personal projects.
+- Databases: MongoDB, PostgreSQL, MySQL, Oracle, SQL Server, Redis, CockroachDB, TimescaleDB, DuckDB, YugabyteDB, Prisma. Where: MongoDB on most client work, PostgreSQL and MySQL in the Java services, the others in personal projects.
+- Delivery and quality: Docker, Kubernetes, Nginx, GitHub Actions, Jenkins, SonarQube, Jest, Playwright, Prometheus, Grafana, Azure. Where: Jenkins and SonarQube on the job platform, GitHub Actions on the Shopify app, Kubernetes in personal projects.
 - Security: JWT, OAuth 2.0, Keycloak, role-based access, HMAC verification, AES encryption. Where: Signed requests in the store connectors, Google sign-in on the analytics and job platforms.
-- Also: Python, PHP, SQL, .NET, C. Where: Python in the AI services and data tools, PHP in the WooCommerce and PrestaShop connectors.
+- Also: Python, PHP, SQL, C. Where: Python in the AI services and data tools, PHP in the WooCommerce and PrestaShop connectors.
 
 ## About
 
