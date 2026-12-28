@@ -12,13 +12,13 @@ const blocks = (...parts: (string | false | undefined)[]) => parts.filter(Boolea
 const solvedList = (solved: Solved[] = []) =>
   solved.length > 0 && bullets(solved.map((s) => `Problem: ${s.problem} Solution: ${s.solution}`))
 
-const { name, role, intro, email, linkedin, github, location } = profile
+const { openTo, name, role, intro, email, linkedin, github, location } = profile
 const languages = spokenLanguages.map(({ language, level }) => `${language} (${level})`).join(", ")
-const summary = `# ${name}\n\n> ${role}. Works with React, TypeScript, Node.js, Java with Spring Boot, and self-hosted AI.`
+const summary = `# ${name}\n\n> ${role}. Works with MongoDB, Express, React and Node.js (MERN), Java with Spring Boot and Angular, Flutter and React Native, and self-hosted AI. ${openTo}`
 
 /** Every crawler is welcome, AI ones included: being found is the point of a portfolio. */
 const robots = (siteUrl?: string) =>
-  blocks("# AI assistants: /llms.txt has a summary, /llms-full.txt has everything.\nUser-agent: *\nAllow: /", siteUrl && `Sitemap: ${siteUrl}/sitemap.xml`)
+  blocks(`# ${name}. ${role}. ${openTo}\n# AI assistants: /llms.txt has a summary, /llms-full.txt has everything.\nUser-agent: *\nAllow: /`, siteUrl && `Sitemap: ${siteUrl}/sitemap.xml`)
 
 const sitemap = (siteUrl: string) => `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -30,7 +30,7 @@ const llms = (siteUrl = "") =>
   blocks(
     summary,
     `In ${name}'s words: "${intro}"`,
-    bullets([`Location: ${location}`, `Languages: ${languages}`, `Contact: ${email}`]),
+    bullets([`Looking for: ${openTo}`, `Location: ${location}`, `Languages: ${languages}`, `Contact: ${email}`]),
     "## Start here",
     bullets([
       `[Everything on the site as plain text](${siteUrl}/llms-full.txt): projects, experience, skills and education`,
@@ -38,6 +38,8 @@ const llms = (siteUrl = "") =>
     ]),
     "## Projects",
     bullets(projects.map(({ id, title, summary }) => `[${title}](${siteUrl}${projectPath(id)}): ${summary}`)),
+    "## More projects",
+    bullets(otherProjects.map(({ title, text, repo }) => `[${title}](${repo}): ${text}`)),
     "## Resumes",
     bullets(resumes.map(({ label, file }) => `[${label} resume](${siteUrl}/resumes/${file}): PDF`)),
     "## Optional",
@@ -49,6 +51,7 @@ const llmsFull = () =>
     summary,
     intro,
     bullets([
+      `Looking for: ${openTo}`,
       `Location: ${location}`,
       `Languages: ${languages}`,
       `Email: ${email}`,

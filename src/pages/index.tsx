@@ -27,13 +27,13 @@ const home: Page = {
   path: "/",
   title: `${profile.name}, full-stack developer in Tunis`,
   description:
-    `Full-stack developer in Tunis working with React, Node.js, Java, mobile and self-hosted AI. ${projects.length} projects explained: problems, solutions and how the parts connect.`,
+    `Full-stack developer in Tunis: React and Node.js (MERN), Spring Boot and Angular, AI. ${profile.openTo} ${projects.length} projects explained.`,
   content: <HomePage />,
   schema: (siteUrl) => ({
     "@type": "ProfilePage",
     mainEntity: {
       ...person(siteUrl),
-      description: profile.intro,
+      description: `${profile.intro} ${profile.openTo}`,
       image: siteUrl && siteUrl + profile.photo.src,
       address: { "@type": "PostalAddress", addressLocality: "Tunis", addressCountry: "TN" },
       alumniOf: education.map(({ school }) => ({ "@type": "CollegeOrUniversity", name: school })),

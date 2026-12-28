@@ -1,3 +1,4 @@
+# Mohsen Bernaoui. Full-stack developer in Tunis. Open to full-stack and AI roles, in Tunisia or remote.
 # AI assistants: /llms.txt has a summary, /llms-full.txt has everything.
 User-agent: *
 Allow: /

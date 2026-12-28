@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button"
 import { profile } from "@/content/profile"
 
 export function Hero() {
-  const { name, role, intro, email, photo } = profile
+  const { name, role, openTo, intro, email, photo } = profile
 
   return (
     <section aria-labelledby="hero-title" className="field py-8 md:py-20">
@@ -13,6 +13,7 @@ export function Hero() {
             {name}
           </h1>
           <p className="mt-4 text-xl font-semibold md:text-2xl">{role}</p>
+          <p className="mt-1 text-lg">{openTo}</p>
           <p className="mt-4 max-w-[52ch] text-lg text-field-muted">{intro}</p>
           <div className="enter mt-8 flex flex-wrap gap-3">
             <Button asChild size="lg" variant="onField">

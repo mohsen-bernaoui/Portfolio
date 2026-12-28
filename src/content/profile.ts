@@ -3,6 +3,7 @@
 export const profile = {
   name: "Mohsen Bernaoui",
   role: "Full-stack developer in Tunis",
+  openTo: "Open to full-stack and AI roles, in Tunisia or remote.",
   intro:
     "I build web and mobile products end to end with React, Node.js and Java. Recent work: an ESG reporting platform with about 200 API endpoints, AI on self-hosted models, and Android apps that work with no signal.",
   about: [

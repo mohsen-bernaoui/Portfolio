@@ -1,9 +1,10 @@
 # Mohsen Bernaoui
 
-> Full-stack developer in Tunis. Works with React, TypeScript, Node.js, Java with Spring Boot, and self-hosted AI.
+> Full-stack developer in Tunis. Works with MongoDB, Express, React and Node.js (MERN), Java with Spring Boot and Angular, Flutter and React Native, and self-hosted AI. Open to full-stack and AI roles, in Tunisia or remote.
 
 In Mohsen Bernaoui's words: "I build web and mobile products end to end with React, Node.js and Java. Recent work: an ESG reporting platform with about 200 API endpoints, AI on self-hosted models, and Android apps that work with no signal."
 
+- Looking for: Open to full-stack and AI roles, in Tunisia or remote.
 - Location: Tunis, Tunisia
 - Languages: Arabic (native), French (native), English (fluent)
 - Contact: Mohsen.Bernaoui@gmail.com
@@ -23,6 +24,25 @@ In Mohsen Bernaoui's words: "I build web and mobile products end to end with Rea
 - [SiteCheck: offline site inspections](/projects/offline-site-inspections/): Safety inspections happen in basements and plant rooms with no signal. Every tap is saved on the phone first and sent later.
 - [Professional opportunities platform](/projects/job-platform/): A job platform with real-time notifications and messaging, application tracking and AI help with resumes.
 - [Freelance marketplace](/projects/java-microservices-marketplace/): A marketplace split into services for categories, offers, orders and reviews, with central sign-in.
+
+## More projects
+
+- [Parcel tracking](https://github.com/mohsen-bernaoui/parcel-tracking-platform): Signed carrier webhooks into Kafka, a Quarkus GraphQL API, a .NET notification service and a React dashboard that estimates the arrival day. PostgreSQL, SQL Server, Kubernetes.
+- [DonorPulse](https://github.com/mohsen-bernaoui/donorpulse): Blood donor alerts near a hospital: a React Native app on a Kotlin Ktor API with PostGIS, and a model that picks who to ask first.
+- [SplitSnap](https://github.com/mohsen-bernaoui/splitsnap): Splits a receipt to the cent. A Flutter app that reads it on the phone with ML Kit, with no server and no internet permission.
+- [Support ticket dashboard](https://github.com/mohsen-bernaoui/helpdesk-sla-dashboard): Live ticket queue with SLA clocks and breach alerts over WebSockets, and a suggested category and priority for new tickets. Spring Boot, Angular, PostgreSQL, Redis.
+- [Meeting room booking](https://github.com/mohsen-bernaoui/facility-booking-platform): Keycloak sign-in with three roles, a database constraint that blocks double booking, and a reminder for people who often forget. Spring Boot, Angular Material, PostgreSQL.
+- [Inventory and invoicing API](https://github.com/mohsen-bernaoui/inventory-invoicing-api): Stock, products and invoices, with a demand forecast that says what to order. Spring Boot 4, JPA, MySQL.
+- [Job application mailer](https://github.com/mohsen-bernaoui/startup-mailer): Sends applications from your own Gmail, one approved message at a time, and reads the replies. FastAPI, SQLite or PostgreSQL.
+- [Course marketplace](https://github.com/mohsen-bernaoui/learning-marketplace): Spring Boot services behind a gateway, with payments that cannot charge twice. Angular, PostgreSQL, Keycloak.
+- [Fitness coaching platform](https://github.com/mohsen-bernaoui/fitness-coaching-platform): Trainers build workout and meal plans, clients follow their progress. The server decides from the login which records each person may open. Express 5, MongoDB, React, TypeScript.
+- [Contact extraction tool](https://github.com/mohsen-bernaoui/contact-extraction-tool): Turns PDF, Excel, CSV, JSON and text files into one clean contact list. Angular 22, FastAPI, DuckDB.
+- [H-1B salary explorer](https://github.com/mohsen-bernaoui/Web-Scrapper): What US employers declare they pay, searchable. Django, CockroachDB, Docker.
+- [Salary tracker](https://github.com/mohsen-bernaoui/LinkedIn_Scraper): Imports saved job-search pages and follows pay over time. Django, TimescaleDB.
+- [Job outreach tracker](https://github.com/mohsen-bernaoui/job-outreach-tracker): Sends job application emails with a daily limit and an opt-out link, and tracks the answers. React, Express, PostgreSQL.
+- [LinkedIn outreach planner](https://github.com/mohsen-bernaoui/linkedin-outreach-planner): Turns your own LinkedIn data export into a daily plan. It never logs in or sends for you. React, FastAPI, PostgreSQL.
+- [Recruitment website](https://github.com/mohsen-bernaoui/TuniTech): Candidates browse jobs and apply online. Administrators manage jobs, candidates and users, with charts. MongoDB, Express, React, Node.js.
+- [Student residence manager](https://github.com/mohsen-bernaoui/student-residence-manager): Residences, rooms and reservations, with roles enforced by the server and capacity rules that hold under concurrent requests. Spring Boot, Angular, Oracle.
 
 ## Resumes
 
